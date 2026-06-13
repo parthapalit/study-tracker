@@ -208,3 +208,70 @@ uvicorn app.main:app --reload --port 8001
 ```bash
 dropdb study_tracker && createdb study_tracker && python seed.py
 ```
+
+---
+
+## 🐳 Option A — Docker (Recommended for sharing, no local Postgres needed)
+
+Requires [Docker Desktop](https://www.docker.com/products/docker-desktop/).
+
+```bash
+git clone https://github.com/parthapalit/study-tracker.git
+cd study-tracker
+docker compose up --build
+```
+
+Open **http://localhost:8000** — that's it. PostgreSQL runs inside Docker, data persists in a named volume across restarts.
+
+| Command | Action |
+|---------|--------|
+| `docker compose up --build` | Start everything (first run) |
+| `docker compose up` | Start (subsequent runs, faster) |
+| `docker compose down` | Stop containers |
+| `docker compose down -v` | Stop AND wipe all data (full reset) |
+
+---
+
+## 💻 Option B — Local Python (requires local PostgreSQL)
+
+```bash
+git clone https://github.com/parthapalit/study-tracker.git
+cd study-tracker
+cp .env.example .env          # edit DATABASE_URL if your PG user differs
+make setup                    # install deps + create DB + seed
+make run                      # → http://localhost:8000
+```
+
+Or step by step without Make:
+```bash
+createdb study_tracker
+pip install -r requirements.txt
+python seed.py
+uvicorn app.main:app --reload
+```
+
+---
+
+## 📦 Option C — Zip (no Git required)
+
+Download `study_tracker_YYYYMMDD.zip` from the [Releases](https://github.com/parthapalit/study-tracker/releases) page, unzip, then follow Option A or B above.
+
+Or create your own zip from the repo:
+```bash
+make zip
+```
+
+---
+
+## 🛠️ Make Commands
+
+```
+make help          Show all commands
+make setup         Full local setup (DB + deps + seed)
+make run           Start server → http://localhost:8000
+make seed          Drop DB and re-seed from scratch
+make docker        Start with Docker Compose
+make docker-reset  Wipe Docker data and restart fresh
+make clean         Remove Python cache files
+make zip           Create shareable zip archive
+```
