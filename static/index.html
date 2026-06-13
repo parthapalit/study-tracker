@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Summer Study Tracker</title>
+<style>
+  :root {
+    --bg: #0f172a; --surface: #1e293b; --surface2: #273449;
+    --border: #334155; --text: #f1f5f9; --muted: #94a3b8;
+    --accent: #6366f1; --accent2: #818cf8; --green: #10b981;
+    --yellow: #f59e0b; --red: #ef4444; --blue: #3b82f6;
+    --radius: 10px; --shadow: 0 4px 24px rgba(0,0,0,0.4);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+  a { color: var(--accent2); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* NAV */
+  nav { background: var(--surface); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 4px; padding: 0 20px; height: 56px; position: sticky; top: 0; z-index: 100; }
+  .nav-brand { font-weight: 700; font-size: 1.15rem; color: var(--accent2); margin-right: 12px; white-space: nowrap; }
+  .nav-brand span { color: var(--muted); font-weight: 400; font-size: 0.8rem; }
+  .nav-btn { padding: 6px 14px; border-radius: 6px; border: none; background: transparent; color: var(--muted); cursor: pointer; font-size: 0.88rem; transition: all .15s; white-space: nowrap; }
+  .nav-btn:hover { background: var(--surface2); color: var(--text); }
+  .nav-btn.active { background: var(--accent); color: #fff; }
+  .nav-spacer { flex: 1; }
+  .badge-pill { background: var(--green); color: #fff; border-radius: 99px; padding: 2px 8px; font-size: 0.75rem; font-weight: 600; }
+
+  /* PAGES */
+  .page { display: none; padding: 24px; max-width: 1200px; margin: 0 auto; }
+  .page.active { display: block; }
+
+  /* CARDS */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+  .card-title { font-size: 1rem; font-weight: 600; margin-bottom: 14px; color: var(--text); }
+
+  /* GRID */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  @media(max-width:900px){.grid-4{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:600px){.grid-4{grid-template-columns:1fr;}.grid-3{grid-template-columns:1fr;}}
+
+  /* STAT TILES */
+  .stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 20px; }
+  .stat-label { font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
+  .stat-value { font-size: 2rem; font-weight: 700; }
+  .stat-sub { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+
+  /* PROGRESS BAR */
+  .pbar-wrap { background: var(--surface2); border-radius: 99px; height: 8px; overflow: hidden; margin-top: 8px; }
+  .pbar { height: 8px; border-radius: 99px; transition: width .4s; }
+  .pbar-green { background: var(--green); }
+  .pbar-yellow { background: var(--yellow); }
+  .pbar-red { background: var(--red); }
+  .pbar-blue { background: var(--blue); }
+  .pbar-accent { background: var(--accent); }
+
+  /* BUTTONS */
+  .btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border-radius: 7px; border: none; cursor: pointer; font-size: 0.88rem; font-weight: 500; transition: all .15s; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #5254d4; }
+  .btn-green { background: var(--green); color: #fff; }
+  .btn-green:hover { background: #059669; }
+  .btn-yellow { background: var(--yellow); color: #000; }
+  .btn-yellow:hover { background: #d97706; }
+  .btn-red { background: var(--red); color: #fff; }
+  .btn-red:hover { background: #dc2626; }
+  .btn-ghost { background: var(--surface2); color: var(--text); border: 1px solid var(--border); }
+  .btn-ghost:hover { background: var(--border); }
+  .btn-sm { padding: 5px 11px; font-size: 0.8rem; }
+
+  /* STATUS BADGES */
+  .status { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: 0.74rem; font-weight: 600; }
+  .status-complete { background: #065f46; color: #6ee7b7; }
+  .status-in_progress { background: #1e3a5f; color: #93c5fd; }
+  .status-not_started { background: #2d2d2d; color: var(--muted); }
+  .status-review { background: #44310a; color: #fcd34d; }
+  .status-ap { background: #3b0764; color: #c4b5fd; }
+  .status-weak { background: #450a0a; color: #fca5a5; }
+  .status-behind { background: #422006; color: #fdba74; }
+
+  /* TOPIC CARD */
+  .topic-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; cursor: pointer; transition: all .15s; position: relative; overflow: hidden; }
+  .topic-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow); }
+  .topic-card .subject-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 6px; }
+  .topic-card .tc-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+  .topic-card .tc-name { font-weight: 600; font-size: 0.95rem; }
+  .topic-card .tc-meta { font-size: 0.78rem; color: var(--muted); margin-top: 4px; }
+  .topic-card .tc-footer { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+  .ap-badge { background: #3b0764; color: #c4b5fd; border-radius: 99px; padding: 1px 7px; font-size: 0.7rem; font-weight: 700; }
+  .locked-label { color: var(--muted); font-size: 0.76rem; font-style: italic; }
+
+  /* FORMS */
+  .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.65); z-index: 200; align-items: center; justify-content: center; }
+  .modal-overlay.open { display: flex; }
+  .modal { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow); }
+  .modal h3 { margin-bottom: 20px; font-size: 1.1rem; }
+  .form-group { margin-bottom: 14px; }
+  label { display: block; font-size: 0.82rem; color: var(--muted); margin-bottom: 5px; }
+  input, textarea, select { width: 100%; background: var(--surface2); border: 1px solid var(--border); border-radius: 6px; padding: 9px 12px; color: var(--text); font-size: 0.9rem; font-family: inherit; outline: none; transition: border .15s; }
+  input:focus, textarea:focus, select:focus { border-color: var(--accent); }
+  textarea { resize: vertical; min-height: 70px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px; }
+
+  /* QUIZ */
+  .quiz-q { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; }
+  .quiz-q .q-num { font-size: 0.78rem; color: var(--muted); margin-bottom: 8px; }
+  .quiz-q .q-text { font-size: 0.98rem; line-height: 1.5; margin-bottom: 14px; }
+  .quiz-q .q-tag { font-size: 0.72rem; color: var(--muted); margin-bottom: 10px; }
+  .quiz-option { display: flex; align-items: flex-start; gap: 10px; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: 8px; margin-bottom: 8px; cursor: pointer; transition: all .1s; }
+  .quiz-option:hover:not(.disabled) { border-color: var(--accent); background: rgba(99,102,241,.08); }
+  .quiz-option input[type=radio] { margin-top: 2px; accent-color: var(--accent); width: 16px; height: 16px; flex-shrink: 0; }
+  .quiz-option.selected { border-color: var(--accent); background: rgba(99,102,241,.12); }
+  .quiz-option.correct { border-color: var(--green); background: rgba(16,185,129,.12); }
+  .quiz-option.wrong { border-color: var(--red); background: rgba(239,68,68,.1); }
+  .quiz-option.disabled { cursor: default; pointer-events: none; }
+  .explanation { background: var(--surface2); border-left: 3px solid var(--green); border-radius: 6px; padding: 12px; margin-top: 10px; font-size: 0.88rem; line-height: 1.5; display: none; }
+  .explanation.show { display: block; }
+  .diff-badge { display: inline-block; padding: 2px 7px; border-radius: 4px; font-size: 0.72rem; font-weight: 600; margin-left: 6px; }
+  .diff-1,.diff-2 { background:#1a3a1a; color:#4ade80; }
+  .diff-3,.diff-4 { background:#1e2a4a; color:#93c5fd; }
+  .diff-5,.diff-6 { background:#2a1e4a; color:#c4b5fd; }
+  .diff-7,.diff-8 { background:#3a1a1a; color:#fca5a5; }
+  .diff-9,.diff-10 { background:#2a0a0a; color:#f87171; }
+
+  /* WEEK GRID */
+  .week-day { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; }
+  .week-day.today { border-color: var(--accent); }
+  .week-day-label { font-size: 0.82rem; font-weight: 600; margin-bottom: 8px; display: flex; justify-content: space-between; }
+
+  /* RESOURCES */
+  .resource-item { display: flex; align-items: center; gap: 12px; padding: 12px 16px; background: var(--surface2); border-radius: 8px; border: 1px solid var(--border); transition: border .15s; }
+  .resource-item:hover { border-color: var(--accent); }
+  .resource-icon { width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+  .resource-info { flex: 1; }
+  .resource-info .r-name { font-weight: 600; font-size: 0.92rem; }
+  .resource-info .r-desc { font-size: 0.78rem; color: var(--muted); }
+
+  /* MISC */
+  .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .section-title { font-size: 1.15rem; font-weight: 700; }
+  .empty-state { text-align: center; padding: 40px 20px; color: var(--muted); }
+  .empty-state .es-icon { font-size: 2.5rem; margin-bottom: 10px; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+  .chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; background: var(--surface2); border: 1px solid var(--border); border-radius: 99px; font-size: 0.76rem; }
+  .toast { position: fixed; bottom: 24px; right: 24px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px 20px; z-index: 9999; animation: slideIn .2s ease; box-shadow: var(--shadow); }
+  @keyframes slideIn { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  .spinner { display: inline-block; width: 18px; height: 18px; border: 2px solid rgba(255,255,255,.3); border-top-color: #fff; border-radius: 50%; animation: spin .6s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  hr { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+  .score-big { font-size: 3rem; font-weight: 800; }
+  .chart-bar-wrap { display: flex; align-items: flex-end; gap: 6px; height: 120px; margin-top: 10px; }
+  .chart-bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .chart-bar { width: 100%; background: var(--accent); border-radius: 4px 4px 0 0; min-height: 2px; transition: height .3s; }
+  .chart-bar-label { font-size: 0.65rem; color: var(--muted); }
+  .tab-bar { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+  .tab { padding: 8px 16px; cursor: pointer; font-size: 0.88rem; border-bottom: 2px solid transparent; color: var(--muted); transition: all .15s; }
+  .tab.active { color: var(--accent2); border-bottom-color: var(--accent); }
+  .notice-box { border-radius: 8px; padding: 12px 16px; font-size: 0.88rem; margin-bottom: 14px; }
+  .notice-green { background: rgba(16,185,129,.12); border: 1px solid rgba(16,185,129,.3); }
+  .notice-yellow { background: rgba(245,158,11,.1); border: 1px solid rgba(245,158,11,.25); }
+  .notice-red { background: rgba(239,68,68,.1); border: 1px solid rgba(239,68,68,.25); }
+  .notice-blue { background: rgba(59,130,246,.1); border: 1px solid rgba(59,130,246,.25); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">📚 StudyTracker <span>Summer 2025</span></div>
+  <button class="nav-btn active" onclick="showPage('dashboard')">Dashboard</button>
+  <button class="nav-btn" onclick="showPage('topics')">Topics</button>
+  <button class="nav-btn" onclick="showPage('subjects')">Subjects</button>
+  <button class="nav-btn" onclick="showPage('weekly')">Weekly</button>
+  <button class="nav-btn" onclick="showPage('resources')">Resources</button>
+  <button class="nav-btn" onclick="showPage('settings')">Settings</button>
+  <div class="nav-spacer"></div>
+  <span id="weekly-badge" class="badge-pill" style="display:none"></span>
+</nav>
+
+<!-- ══════════════════════════════════════════════════════ DASHBOARD ══ -->
+<div id="page-dashboard" class="page active">
+  <div class="section-header">
+    <div class="section-title">Dashboard</div>
+    <button class="btn btn-primary btn-sm" onclick="openLogModal()">+ Log Study Time</button>
+  </div>
+
+  <!-- Stat tiles -->
+  <div class="grid-4" style="margin-bottom:20px" id="dash-stats"></div>
+
+  <!-- Recommendation -->
+  <div id="dash-rec" style="margin-bottom:20px"></div>
+
+  <!-- Charts row -->
+  <div class="grid-2" style="margin-bottom:20px">
+    <div class="card">
+      <div class="card-title">📅 Last 14 Days</div>
+      <div class="chart-bar-wrap" id="daily-chart"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">📊 Subjects This Week</div>
+      <div id="subject-breakdown"></div>
+    </div>
+  </div>
+
+  <!-- Behind schedule + weak topics -->
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">🔴 Behind Schedule</div>
+      <div id="behind-list"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">⚠️ Weak Topics</div>
+      <div id="weak-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ TOPICS ══ -->
+<div id="page-topics" class="page">
+  <div class="section-header">
+    <div class="section-title">Topics</div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <select id="topic-filter-subject" onchange="loadTopics()" style="width:180px;padding:7px 10px;">
+        <option value="">All Subjects</option>
+      </select>
+      <button class="btn btn-primary btn-sm" onclick="openTopicModal()">+ New Topic</button>
+    </div>
+  </div>
+  <!-- Tab bar for filter -->
+  <div class="tab-bar" id="topic-tab-bar">
+    <div class="tab active" onclick="setTopicTab('all',this)">All</div>
+    <div class="tab" onclick="setTopicTab('not_started',this)">Not Started</div>
+    <div class="tab" onclick="setTopicTab('in_progress',this)">In Progress</div>
+    <div class="tab" onclick="setTopicTab('complete',this)">Complete</div>
+    <div class="tab" onclick="setTopicTab('ap',this)">AP Level</div>
+  </div>
+  <div id="topics-grid" class="grid-3"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ TOPIC DETAIL ══ -->
+<div id="page-topic-detail" class="page">
+  <button class="btn btn-ghost btn-sm" onclick="showPage('topics')" style="margin-bottom:16px">← Back to Topics</button>
+  <div id="topic-detail-content"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ QUIZ ══ -->
+<div id="page-quiz" class="page">
+  <div id="quiz-content"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ SUBJECTS ══ -->
+<div id="page-subjects" class="page">
+  <div class="section-header">
+    <div class="section-title">Subjects</div>
+    <button class="btn btn-primary btn-sm" onclick="openSubjectModal()">+ New Subject</button>
+  </div>
+  <div id="subjects-grid" class="grid-2"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ WEEKLY ══ -->
+<div id="page-weekly" class="page">
+  <div class="section-header">
+    <div class="section-title">Weekly View</div>
+    <button class="btn btn-primary btn-sm" onclick="openLogModal()">+ Log Time</button>
+  </div>
+  <div id="weekly-header" style="margin-bottom:16px"></div>
+  <div id="weekly-grid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:10px;"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ RESOURCES ══ -->
+<div id="page-resources" class="page">
+  <div class="section-title" style="margin-bottom:20px">📖 Study Resources</div>
+  <div class="grid-2" id="resources-list"></div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ SETTINGS ══ -->
+<div id="page-settings" class="page">
+  <div class="section-title" style="margin-bottom:20px">⚙️ Settings</div>
+  <div class="card" style="max-width:480px">
+    <div class="card-title">Study Goals</div>
+    <div class="form-group">
+      <label>Weekly Study Hours Target</label>
+      <input type="number" id="set-weekly-hours" value="20" min="1" max="80" />
+    </div>
+    <div class="form-group">
+      <label>App Title</label>
+      <input type="text" id="set-app-title" value="Summer Study Tracker" />
+    </div>
+    <hr>
+    <div class="card-title" style="margin-top:4px">Difficulty Levels Guide</div>
+    <div style="font-size:0.87rem;line-height:1.8;color:var(--muted)">
+      <div><span class="diff-badge diff-1">1–2</span> Basic review — definitions and recall</div>
+      <div><span class="diff-badge diff-3">3–4</span> Standard sophomore honors</div>
+      <div><span class="diff-badge diff-5">5–6</span> Magnet-school challenge</div>
+      <div><span class="diff-badge diff-7">7–8</span> AP-prep style questions</div>
+      <div><span class="diff-badge diff-9">9–10</span> Olympiad / challenge level</div>
+    </div>
+    <hr>
+    <div class="card-title">Completion Rules</div>
+    <ul style="font-size:0.85rem;color:var(--muted);line-height:1.9;padding-left:18px">
+      <li>Study time ≥ planned hours for topic</li>
+      <li>Quiz average ≥ 85%</li>
+      <li>At least 2 quiz attempts passed (≥ 70%)</li>
+      <li>At least one review quiz passed 3+ days after first pass</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════ MODALS ══ -->
+
+<!-- Log Study Time Modal -->
+<div class="modal-overlay" id="log-modal">
+  <div class="modal">
+    <h3>📝 Log Study Session</h3>
+    <div class="form-group">
+      <label>Topic *</label>
+      <select id="log-topic-id"></select>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Date *</label>
+        <input type="date" id="log-date" />
+      </div>
+      <div class="form-group">
+        <label>Minutes Studied *</label>
+        <input type="number" id="log-minutes" min="1" max="480" placeholder="e.g. 60" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Notes (optional)</label>
+      <textarea id="log-notes" placeholder="What did you cover?"></textarea>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-ghost" onclick="closeModal('log-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitLog()">Save Session</button>
+    </div>
+  </div>
+</div>
+
+<!-- Subject Modal -->
+<div class="modal-overlay" id="subject-modal">
+  <div class="modal">
+    <h3 id="subject-modal-title">New Subject</h3>
+    <input type="hidden" id="subject-edit-id" />
+    <div class="form-group">
+      <label>Name *</label>
+      <input type="text" id="subj-name" placeholder="e.g. Math" />
+    </div>
+    <div class="form-group">
+      <label>Description</label>
+      <textarea id="subj-desc" placeholder="What does this subject cover?"></textarea>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Weekly Hours Target</label>
+        <input type="number" id="subj-hours" value="3" min="0.5" max="20" step="0.5" />
+      </div>
+      <div class="form-group">
+        <label>Color</label>
+        <input type="color" id="subj-color" value="#4F46E5" style="padding:4px;height:40px;" />
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-ghost" onclick="closeModal('subject-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitSubject()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Topic Modal -->
+<div class="modal-overlay" id="topic-modal">
+  <div class="modal">
+    <h3 id="topic-modal-title">New Topic</h3>
+    <input type="hidden" id="topic-edit-id" />
+    <div class="form-group">
+      <label>Subject *</label>
+      <select id="topic-subject-id"></select>
+    </div>
+    <div class="form-group">
+      <label>Topic Name *</label>
+      <input type="text" id="topic-name" placeholder="e.g. Quadratic Equations" />
+    </div>
+    <div class="form-group">
+      <label>Description</label>
+      <textarea id="topic-desc" placeholder="What will you study?"></textarea>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Planned Hours *</label>
+        <input type="number" id="topic-hours" value="5" min="0.5" step="0.5" />
+      </div>
+      <div class="form-group">
+        <label>Difficulty Target (1–10)</label>
+        <input type="number" id="topic-diff" value="5" min="1" max="10" />
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Due Date</label>
+        <input type="date" id="topic-due" />
+      </div>
+      <div class="form-group" style="display:flex;align-items:flex-end;padding-bottom:2px">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+          <input type="checkbox" id="topic-isap" style="width:16px;height:16px" /> AP Level topic
+        </label>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-ghost" onclick="closeModal('topic-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="submitTopic()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Modal -->
+<div class="modal-overlay" id="confirm-modal">
+  <div class="modal" style="max-width:360px">
+    <h3 id="confirm-title">Confirm</h3>
+    <p id="confirm-msg" style="color:var(--muted);font-size:0.9rem;margin:10px 0 20px"></p>
+    <div class="form-actions">
+      <button class="btn btn-ghost" onclick="closeModal('confirm-modal')">Cancel</button>
+      <button class="btn btn-red" id="confirm-ok-btn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// STATE & NAVIGATION
+// ═══════════════════════════════════════════════════════════════
+let currentPage = 'dashboard';
+let allTopics = [];
+let allSubjects = [];
+let topicTabFilter = 'all';
+let currentQuiz = null; // {attempt_id, questions}
+let quizAnswers = {};   // {question_id: letter}
+
+function showPage(name) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + name).classList.add('active');
+  const btns = document.querySelectorAll('.nav-btn');
+  btns.forEach(b => { if (b.textContent.toLowerCase().includes(name.replace('-',' '))) b.classList.add('active'); });
+  currentPage = name;
+
+  if (name === 'dashboard') loadDashboard();
+  else if (name === 'topics') loadTopics();
+  else if (name === 'subjects') loadSubjects();
+  else if (name === 'weekly') loadWeekly();
+  else if (name === 'resources') renderResources();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// API
+// ═══════════════════════════════════════════════════════════════
+async function api(method, path, body) {
+  const opts = { method, headers: {'Content-Type':'application/json'} };
+  if (body) opts.body = JSON.stringify(body);
+  const r = await fetch('/api' + path, opts);
+  if (!r.ok) { const e = await r.json().catch(()=>({detail:'Error'})); throw new Error(e.detail||'Request failed'); }
+  return r.json();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// DASHBOARD
+// ═══════════════════════════════════════════════════════════════
+async function loadDashboard() {
+  const d = await api('GET', '/dashboard');
+
+  // Badge
+  const badge = document.getElementById('weekly-badge');
+  badge.textContent = `${Math.round(d.weekly_minutes/60,1)}h / 20h`;
+  badge.style.display = 'inline';
+
+  // Stats
+  const pct = d.weekly_pct;
+  const pcolor = pct >= 80 ? 'var(--green)' : pct >= 50 ? 'var(--yellow)' : 'var(--red)';
+  document.getElementById('dash-stats').innerHTML = `
+    <div class="stat">
+      <div class="stat-label">⏱ This Week</div>
+      <div class="stat-value" style="color:${pcolor}">${Math.round(d.weekly_minutes/60*10)/10}h</div>
+      <div class="pbar-wrap"><div class="pbar" style="width:${pct}%;background:${pcolor}"></div></div>
+      <div class="stat-sub">Target: 20h (${pct}%)</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">✅ Completed</div>
+      <div class="stat-value" style="color:var(--green)">${d.completed_topics}</div>
+      <div class="stat-sub">of ${d.total_topics} topics</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">📚 In Progress</div>
+      <div class="stat-value" style="color:var(--blue)">${d.in_progress_topics}</div>
+      <div class="stat-sub">${d.total_subjects} subjects</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">🎯 Mastered</div>
+      <div class="stat-value" style="color:var(--accent2)">${d.completed_topics}</div>
+      <div class="stat-sub">${d.behind_schedule.length} behind schedule</div>
+    </div>
+  `;
+
+  // Recommendation
+  if (d.recommendation) {
+    document.getElementById('dash-rec').innerHTML = `
+      <div class="notice-box notice-blue" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+        <div>
+          <strong>💡 Study next: ${d.recommendation.name}</strong>
+          <span class="chip" style="margin-left:8px">${d.recommendation.subject}</span>
+          <div style="font-size:0.83rem;color:var(--muted);margin-top:3px">${d.recommendation.reason}</div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="openTopicDetail(${d.recommendation.id})">Open Topic →</button>
+      </div>
+    `;
+  }
+
+  // Daily chart
+  const maxMins = Math.max(...d.daily_chart.map(x=>x.minutes), 1);
+  const chartHtml = d.daily_chart.map(day => {
+    const h = Math.round(day.minutes / maxMins * 110) + 2;
+    const label = day.date.slice(5); // MM-DD
+    const isToday = day.date === new Date().toISOString().slice(0,10);
+    return `<div class="chart-bar-col">
+      <div class="chart-bar-label">${Math.round(day.minutes/60*10)/10}h</div>
+      <div class="chart-bar" style="height:${h}px;background:${isToday?'var(--yellow)':'var(--accent)'};opacity:${day.minutes>0?1:0.2}"></div>
+      <div class="chart-bar-label">${label}</div>
+    </div>`;
+  }).join('');
+  document.getElementById('daily-chart').innerHTML = chartHtml;
+
+  // Subject breakdown
+  const sbHtml = d.subject_breakdown.map(s => {
+    const pct = Math.min(100, Math.round(s.weekly_minutes / Math.max(s.weekly_target_mins,1) * 100));
+    const col = pct >= 80 ? 'var(--green)' : pct >= 40 ? 'var(--yellow)' : 'var(--red)';
+    return `<div style="margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;font-size:0.85rem;margin-bottom:4px">
+        <span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${s.color};margin-right:6px"></span>${s.name}</span>
+        <span style="color:var(--muted)">${Math.round(s.weekly_minutes/60*10)/10}h / ${s.weekly_target_mins/60}h</span>
+      </div>
+      <div class="pbar-wrap"><div class="pbar" style="width:${pct}%;background:${col}"></div></div>
+    </div>`;
+  }).join('');
+  document.getElementById('subject-breakdown').innerHTML = sbHtml || '<div class="empty-state">No data yet</div>';
+
+  // Behind schedule
+  const bel = document.getElementById('behind-list');
+  if (d.behind_schedule.length === 0) {
+    bel.innerHTML = '<div style="color:var(--green);font-size:0.88rem">✓ All topics on track!</div>';
+  } else {
+    bel.innerHTML = d.behind_schedule.map(t => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)">
+        <div>
+          <div style="font-size:0.88rem;font-weight:600">${t.name}</div>
+          <div style="font-size:0.76rem;color:var(--muted)">${t.subject} · ${t.pct_done}% done</div>
+        </div>
+        <span class="status status-behind">${t.days_left}d left</span>
+      </div>`).join('');
+  }
+
+  // Weak topics
+  const wl = document.getElementById('weak-list');
+  if (d.weak_topics.length === 0) {
+    wl.innerHTML = '<div style="color:var(--green);font-size:0.88rem">✓ Quiz scores looking good!</div>';
+  } else {
+    wl.innerHTML = d.weak_topics.map(t => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)">
+        <div>
+          <div style="font-size:0.88rem;font-weight:600">${t.name}</div>
+          <div style="font-size:0.76rem;color:var(--muted)">${t.subject}</div>
+        </div>
+        <span class="status status-weak">${t.avg_score}%</span>
+      </div>`).join('');
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// TOPICS
+// ═══════════════════════════════════════════════════════════════
+async function loadTopics() {
+  const subjectId = document.getElementById('topic-filter-subject').value;
+  const params = subjectId ? `?subject_id=${subjectId}` : '';
+  allTopics = await api('GET', `/topics${params}`);
+  await populateSubjectDropdowns();
+  renderTopicsGrid();
+}
+
+function setTopicTab(tab, el) {
+  topicTabFilter = tab;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  renderTopicsGrid();
+}
+
+function renderTopicsGrid() {
+  let topics = allTopics;
+  if (topicTabFilter === 'not_started') topics = topics.filter(t => t.status === 'not_started');
+  else if (topicTabFilter === 'in_progress') topics = topics.filter(t => t.status === 'in_progress');
+  else if (topicTabFilter === 'complete') topics = topics.filter(t => t.status === 'complete');
+  else if (topicTabFilter === 'ap') topics = topics.filter(t => t.is_ap);
+
+  const grid = document.getElementById('topics-grid');
+  if (topics.length === 0) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><div class="es-icon">📖</div><p>No topics found</p><button class="btn btn-primary" onclick="openTopicModal()" style="margin-top:12px">+ Add Topic</button></div>`;
+    return;
+  }
+  grid.innerHTML = topics.map(t => topicCardHtml(t)).join('');
+}
+
+function topicCardHtml(t) {
+  const pct = t.percent_done;
+  const pcolor = pct >= 100 ? 'var(--green)' : pct >= 50 ? 'var(--yellow)' : 'var(--red)';
+  const statusClass = `status-${t.status}`;
+  const dueStr = t.due_date ? (() => { const d = new Date(t.due_date+'T00:00'); const diff = Math.ceil((d-new Date())/(1000*86400)); return diff <= 0 ? `<span class="status status-behind">Overdue</span>` : diff <= 3 ? `<span class="status status-behind">Due ${diff}d</span>` : `<span style="font-size:0.75rem;color:var(--muted)">Due ${t.due_date}</span>`; })() : '';
+
+  return `<div class="topic-card" onclick="openTopicDetail(${t.id})">
+    <div class="tc-header">
+      <div>
+        <div class="tc-name">
+          <span class="subject-dot" style="background:${t.subject_color}"></span>
+          ${t.name}
+          ${t.is_ap ? '<span class="ap-badge">AP</span>' : ''}
+        </div>
+        <div class="tc-meta">${t.subject_name} · ${t.hours_done}h / ${t.planned_hours}h planned</div>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px">
+        <span class="status ${statusClass}">${t.status.replace('_',' ')}</span>
+        ${t.behind_schedule ? '<span class="status status-behind">⏰ Behind</span>' : ''}
+      </div>
+    </div>
+    <div class="pbar-wrap"><div class="pbar" style="width:${pct}%;background:${pcolor}"></div></div>
+    <div class="tc-footer">
+      ${dueStr}
+      ${t.avg_score > 0 ? `<span class="chip">Quiz: ${t.avg_score}%</span>` : ''}
+      ${t.mastery_score > 0 ? `<span class="chip">Mastery: ${t.mastery_score}%</span>` : ''}
+      ${t.weak_topic ? '<span class="status status-weak">⚠ Weak</span>' : ''}
+      ${t.is_complete ? '<span class="status status-complete">✓ Complete</span>' : '<span class="locked-label">🔒 Not yet mastered</span>'}
+    </div>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// TOPIC DETAIL
+// ═══════════════════════════════════════════════════════════════
+async function openTopicDetail(topicId) {
+  showPage('topic-detail');
+  document.getElementById('topic-detail-content').innerHTML = '<div style="text-align:center;padding:40px"><div class="spinner"></div></div>';
+  const t = await api('GET', `/topics/${topicId}`);
+
+  const pct = t.percent_done;
+  const pcolor = pct >= 100 ? 'var(--green)' : pct >= 50 ? 'var(--yellow)' : 'var(--red)';
+  const masteryColor = t.mastery_score >= 80 ? 'var(--green)' : t.mastery_score >= 50 ? 'var(--yellow)' : 'var(--red)';
+
+  const diffLabel = (d) => {
+    if (d <= 2) return '<span class="diff-badge diff-1">Basic</span>';
+    if (d <= 4) return '<span class="diff-badge diff-3">Honors</span>';
+    if (d <= 6) return '<span class="diff-badge diff-5">Magnet</span>';
+    if (d <= 8) return '<span class="diff-badge diff-7">AP-Prep</span>';
+    return '<span class="diff-badge diff-9">Olympiad</span>';
+  };
+
+  const sessHtml = (t.sessions || []).length === 0
+    ? '<div style="color:var(--muted);font-size:0.87rem">No sessions logged yet.</div>'
+    : t.sessions.map(s => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)">
+        <div>
+          <span style="font-weight:600;font-size:0.88rem">${s.date}</span>
+          ${s.notes ? `<span style="color:var(--muted);font-size:0.8rem;margin-left:8px">${s.notes}</span>` : ''}
+        </div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="chip">${s.minutes} min</span>
+          <button class="btn btn-sm" style="background:none;color:var(--red);padding:2px 6px" onclick="deleteSession(${s.id},${topicId});event.stopPropagation()">✕</button>
+        </div>
+      </div>`).join('');
+
+  const attHtml = (t.recent_attempts || []).length === 0
+    ? '<div style="color:var(--muted);font-size:0.87rem">No quiz attempts yet.</div>'
+    : t.recent_attempts.map(a => {
+        const c = a.score >= 85 ? 'var(--green)' : a.score >= 70 ? 'var(--yellow)' : 'var(--red)';
+        return `<div style="display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--border)">
+          <div style="font-size:0.85rem">${a.date ? a.date.slice(0,10) : ''} · ${a.num_q} Qs · Diff ${a.difficulty}</div>
+          <strong style="color:${c}">${a.score}%</strong>
+        </div>`;
+      }).join('');
+
+  // Completion checklist
+  const planned_mins = t.planned_hours * 60;
+  const checks = [
+    { ok: t.total_minutes >= planned_mins, label: `Study ${t.planned_hours}h (${Math.round(t.total_minutes/60*10)/10}h done)` },
+    { ok: t.avg_score >= 85, label: `Quiz average ≥ 85% (${t.avg_score}%)` },
+    { ok: t.quiz_attempts >= 2, label: `At least 2 quiz passes (${t.quiz_attempts} attempts)` },
+    { ok: false, label: 'Review quiz passed 3+ days after first pass' },
+  ];
+  const checklistHtml = checks.map(c =>
+    `<div style="padding:5px 0;font-size:0.88rem;color:${c.ok ? 'var(--green)' : 'var(--muted)'}">
+      ${c.ok ? '✅' : '⬜'} ${c.label}
+    </div>`
+  ).join('');
+
+  document.getElementById('topic-detail-content').innerHTML = `
+    <div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-bottom:20px">
+      <div style="flex:1">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+          <h2 style="font-size:1.4rem">${t.name} ${t.is_ap ? '<span class="ap-badge">AP</span>' : ''}</h2>
+        </div>
+        <div style="color:var(--muted);font-size:0.88rem;margin-bottom:8px">${t.subject_name} · ${t.description || ''}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <span class="status status-${t.status}">${t.status.replace('_',' ')}</span>
+          ${diffLabel(t.current_difficulty)}
+          ${t.behind_schedule ? '<span class="status status-behind">⏰ Behind Schedule</span>' : ''}
+          ${t.weak_topic ? '<span class="status status-weak">⚠ Weak</span>' : ''}
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-ghost btn-sm" onclick="openTopicModal(${topicId})">✏ Edit</button>
+        <button class="btn btn-ghost btn-sm" onclick="openLogModal(${topicId})">+ Log Time</button>
+        <button class="btn btn-primary btn-sm" onclick="startQuiz(${topicId},'${t.name}')">🎯 Take Quiz</button>
+        <button class="btn btn-ghost btn-sm" onclick="generateQuestions(${topicId})">⚡ Generate MCQs</button>
+        <button class="btn btn-red btn-sm" onclick="confirmDelete('topic',${topicId},'${t.name.replace(/'/g,"\\'")}')">🗑</button>
+      </div>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:20px">
+      <div class="stat">
+        <div class="stat-label">Hours Studied</div>
+        <div class="stat-value" style="color:${pcolor}">${t.hours_done}h</div>
+        <div class="pbar-wrap"><div class="pbar" style="width:${pct}%;background:${pcolor}"></div></div>
+        <div class="stat-sub">of ${t.planned_hours}h planned (${pct}%)</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Quiz Average</div>
+        <div class="stat-value" style="color:${t.avg_score>=85?'var(--green)':t.avg_score>=70?'var(--yellow)':'var(--red)'}">${t.avg_score}%</div>
+        <div class="stat-sub">${t.quiz_attempts} attempt${t.quiz_attempts!=1?'s':''}</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Mastery Score</div>
+        <div class="stat-value" style="color:${masteryColor}">${t.mastery_score}%</div>
+        <div class="pbar-wrap"><div class="pbar" style="width:${t.mastery_score}%;background:${masteryColor}"></div></div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Current Difficulty</div>
+        <div class="stat-value">${t.current_difficulty}<span style="font-size:1rem;color:var(--muted)">/10</span></div>
+        <div class="stat-sub">Target: ${t.difficulty_target}</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title">🏆 Completion Checklist</div>
+        ${checklistHtml}
+        ${t.is_complete ? '<div class="notice-box notice-green" style="margin-top:12px">🎉 Topic complete!</div>' : '<div class="notice-box notice-yellow" style="margin-top:12px;font-size:0.83rem">🔒 Topic locked until all criteria are met</div>'}
+      </div>
+      <div class="card">
+        <div class="card-title">📊 Recent Quiz Attempts</div>
+        ${attHtml}
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <div class="card-title" style="display:flex;justify-content:space-between">
+        📅 Study Sessions
+        <button class="btn btn-primary btn-sm" onclick="openLogModal(${topicId})">+ Log</button>
+      </div>
+      ${sessHtml}
+    </div>
+  `;
+}
+
+async function generateQuestions(topicId) {
+  toast('⚡ Generating questions…');
+  try {
+    const r = await api('POST', `/topics/${topicId}/generate-questions`);
+    toast(`✓ Generated ${r.generated} questions!`, 'green');
+  } catch(e) { toast('Error: ' + e.message, 'red'); }
+}
+
+async function deleteSession(sessionId, topicId) {
+  await api('DELETE', `/sessions/${sessionId}`);
+  toast('Session deleted');
+  openTopicDetail(topicId);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// QUIZ
+// ═══════════════════════════════════════════════════════════════
+async function startQuiz(topicId, topicName) {
+  showPage('quiz');
+  document.getElementById('quiz-content').innerHTML = '<div style="text-align:center;padding:60px"><div class="spinner"></div><p style="margin-top:14px;color:var(--muted)">Preparing quiz…</p></div>';
+  try {
+    const data = await api('POST', '/quiz/start', {topic_id: topicId, num_questions: 20});
+    currentQuiz = {...data, topicId, topicName};
+    quizAnswers = {};
+    renderQuiz();
+  } catch(e) { toast('Error: ' + e.message, 'red'); }
+}
+
+function renderQuiz() {
+  const q = currentQuiz;
+  const diffLabels = ['','Basic','Basic','Honors','Honors','Magnet','Magnet','AP-Prep','AP-Prep','Olympiad','Olympiad'];
+  const diffHtml = `<span class="diff-badge diff-${q.difficulty}">${diffLabels[q.difficulty] || q.difficulty}</span>`;
+
+  const qHtml = q.questions.map((question, i) => `
+    <div class="quiz-q" id="q-${question.id}">
+      <div class="q-num">Question ${i+1} of ${q.questions.length} ${diffHtml}</div>
+      <div class="q-tag">🏷 ${question.concept_tag || 'General'} · ~${question.estimated_seconds}s</div>
+      <div class="q-text">${question.question_text}</div>
+      ${['A','B','C','D'].map(letter => `
+        <label class="quiz-option" id="opt-${question.id}-${letter}" onclick="selectAnswer(${question.id},'${letter}')">
+          <input type="radio" name="q-${question.id}" value="${letter}" />
+          <span><strong>${letter}.</strong> ${question['option_'+letter.toLowerCase()]}</span>
+        </label>`).join('')}
+      <div class="explanation" id="exp-${question.id}"></div>
+    </div>`).join('');
+
+  document.getElementById('quiz-content').innerHTML = `
+    <div style="margin-bottom:20px">
+      <button class="btn btn-ghost btn-sm" onclick="showPage('topics')">← Exit Quiz</button>
+    </div>
+    <div class="card" style="margin-bottom:16px;padding:14px 20px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <div>
+          <strong style="font-size:1.05rem">🎯 ${q.topicName}</strong>
+          <span class="chip" style="margin-left:8px">Difficulty ${q.difficulty}/10</span>
+        </div>
+        <div id="quiz-progress-text" style="color:var(--muted);font-size:0.85rem">0 / ${q.questions.length} answered</div>
+      </div>
+      <div class="pbar-wrap" style="margin-top:10px"><div class="pbar pbar-accent" id="quiz-pbar" style="width:0%"></div></div>
+    </div>
+    ${qHtml}
+    <div style="text-align:center;margin:24px 0">
+      <button class="btn btn-primary" style="padding:12px 32px;font-size:1rem" onclick="submitQuiz()">Submit Quiz</button>
+      <div style="color:var(--muted);font-size:0.82rem;margin-top:8px">Answers and explanations shown after submission</div>
+    </div>
+  `;
+}
+
+function selectAnswer(questionId, letter) {
+  quizAnswers[questionId] = letter;
+  // Highlight selected
+  ['A','B','C','D'].forEach(l => {
+    const el = document.getElementById(`opt-${questionId}-${l}`);
+    el.classList.toggle('selected', l === letter);
+  });
+  // Update progress
+  const answered = Object.keys(quizAnswers).length;
+  const total = currentQuiz.questions.length;
+  document.getElementById('quiz-progress-text').textContent = `${answered} / ${total} answered`;
+  document.getElementById('quiz-pbar').style.width = `${answered/total*100}%`;
+}
+
+async function submitQuiz() {
+  const unanswered = currentQuiz.questions.length - Object.keys(quizAnswers).length;
+  if (unanswered > 0) {
+    if (!confirm(`You have ${unanswered} unanswered question${unanswered>1?'s':''}. Submit anyway?`)) return;
+  }
+
+  // Disable all options
+  document.querySelectorAll('.quiz-option').forEach(el => el.classList.add('disabled'));
+
+  const result = await api('POST', `/quiz/${currentQuiz.attempt_id}/submit`, {answers: quizAnswers});
+
+  // Show results inline
+  result.results.forEach(r => {
+    // Mark correct/wrong
+    ['A','B','C','D'].forEach(l => {
+      const opt = document.getElementById(`opt-${r.question_id}-${l}`);
+      if (!opt) return;
+      if (l === r.correct_answer) opt.classList.add('correct');
+      else if (l === r.selected && !r.is_correct) opt.classList.add('wrong');
+    });
+    // Show explanation
+    const exp = document.getElementById(`exp-${r.question_id}`);
+    if (exp) {
+      exp.innerHTML = `<strong>${r.is_correct ? '✅ Correct!' : '❌ Incorrect.'}</strong> ${r.explanation || ''}`;
+      exp.classList.add('show');
+    }
+  });
+
+  // Show score banner
+  const scoreColor = result.score >= 85 ? 'var(--green)' : result.score >= 70 ? 'var(--yellow)' : 'var(--red)';
+  const banner = document.createElement('div');
+  banner.className = 'card';
+  banner.style.cssText = 'margin-bottom:20px;text-align:center;padding:28px';
+  banner.innerHTML = `
+    <div class="score-big" style="color:${scoreColor}">${result.score}%</div>
+    <div style="font-size:1rem;margin:8px 0">${result.correct} / ${result.total} correct</div>
+    <div style="color:var(--muted);font-size:0.88rem;margin-bottom:16px">
+      ${result.passed ? '✅ Passed!' : '❌ Below passing (70%)'}
+      · Next difficulty: <strong>${result.next_difficulty}</strong>
+      · Mastery: <strong>${result.mastery_score}%</strong>
+      ${result.is_complete ? '<br><span class="status status-complete" style="margin-top:8px;display:inline-block">🎉 Topic Complete!</span>' : ''}
+    </div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="startQuiz(${currentQuiz.topicId},'${currentQuiz.topicName.replace(/'/g,"\\'")}')">Retake Quiz</button>
+      <button class="btn btn-ghost" onclick="openTopicDetail(${currentQuiz.topicId})">Back to Topic</button>
+    </div>
+  `;
+  const content = document.getElementById('quiz-content');
+  content.insertBefore(banner, content.firstChild);
+  window.scrollTo(0,0);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// SUBJECTS
+// ═══════════════════════════════════════════════════════════════
+async function loadSubjects() {
+  allSubjects = await api('GET', '/subjects');
+  const grid = document.getElementById('subjects-grid');
+  if (allSubjects.length === 0) {
+    grid.innerHTML = '<div class="empty-state"><div class="es-icon">📚</div><p>No subjects yet</p></div>';
+    return;
+  }
+  grid.innerHTML = allSubjects.map(s => `
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="width:16px;height:16px;border-radius:4px;background:${s.color}"></div>
+          <strong style="font-size:1.05rem">${s.name}</strong>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-ghost btn-sm" onclick="openSubjectModal(${s.id})">✏</button>
+          <button class="btn btn-red btn-sm" onclick="confirmDelete('subject',${s.id},'${s.name.replace(/'/g,"\\'")}')">🗑</button>
+        </div>
+      </div>
+      <div style="font-size:0.85rem;color:var(--muted);margin-bottom:12px">${s.description || ''}</div>
+      <div style="display:flex;gap:16px;font-size:0.85rem">
+        <span>📖 ${s.topic_count} topics</span>
+        <span>✅ ${s.completed_count} complete</span>
+        <span>⏱ ${s.weekly_hours_target}h/week goal</span>
+      </div>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// WEEKLY VIEW
+// ═══════════════════════════════════════════════════════════════
+async function loadWeekly() {
+  const d = await api('GET', '/weekly');
+  document.getElementById('weekly-header').innerHTML = `
+    <div class="card" style="padding:14px 20px">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <div><strong>Week of ${d.week_start}</strong></div>
+        <div style="font-size:0.9rem;color:var(--muted)">${Math.round(d.total_minutes/60*10)/10}h / ${d.target_minutes/60}h target (${d.pct}%)</div>
+      </div>
+      <div class="pbar-wrap" style="margin-top:8px">
+        <div class="pbar ${d.pct>=80?'pbar-green':d.pct>=50?'pbar-yellow':'pbar-red'}" style="width:${d.pct}%"></div>
+      </div>
+    </div>`;
+
+  const grid = document.getElementById('weekly-grid');
+  grid.innerHTML = d.days.map(day => `
+    <div class="week-day ${day.is_today?'today':''}">
+      <div class="week-day-label">
+        <span style="color:${day.is_today?'var(--accent2)':'var(--text)'}">${day.day}</span>
+        <span style="color:var(--muted);font-size:0.75rem">${day.date.slice(5)}</span>
+      </div>
+      <div style="font-size:1.1rem;font-weight:700;margin-bottom:8px;color:${day.total_minutes>0?'var(--green)':'var(--muted)'}">${Math.round(day.total_minutes/60*10)/10}h</div>
+      ${day.sessions.map(s => `
+        <div style="border-left:3px solid ${s.subject_color};padding:5px 8px;margin-bottom:5px;background:var(--surface2);border-radius:4px;font-size:0.77rem">
+          <div style="font-weight:600">${s.topic_name}</div>
+          <div style="color:var(--muted)">${s.subject_name} · ${s.minutes}min</div>
+        </div>`).join('')}
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// RESOURCES
+// ═══════════════════════════════════════════════════════════════
+const RESOURCES = [
+  {icon:'🔢', name:'Khan Academy Algebra 2', desc:'Free video lessons and practice — polynomials, quadratics, complex numbers', url:'https://www.khanacademy.org/math/algebra2', cat:'Math'},
+  {icon:'⚗️', name:'Khan Academy Chemistry', desc:'Atoms, periodic table, chemical reactions, stoichiometry, thermodynamics', url:'https://www.khanacademy.org/science/chemistry', cat:'Science'},
+  {icon:'📐', name:'OpenStax Algebra and Trig 2e', desc:'Free college-level textbook with exercises — PDF and online', url:'https://openstax.org/details/books/algebra-and-trigonometry-2e', cat:'Math'},
+  {icon:'🧪', name:'OpenStax Chemistry 2e', desc:'Free full chemistry textbook from atoms to thermodynamics', url:'https://openstax.org/details/books/chemistry-2e', cat:'Science'},
+  {icon:'✍️', name:'Purdue OWL', desc:'Grammar, citations (MLA/APA), essay writing, rhetorical analysis guides', url:'https://owl.purdue.edu', cat:'English'},
+  {icon:'💻', name:'Harvard CS50x', desc:'Free intro CS course — algorithms, data structures, Python, SQL, web dev', url:'https://cs50.harvard.edu/x', cat:'CS'},
+  {icon:'🐍', name:'Python Official Tutorial', desc:'Python.org tutorial — beginner to intermediate, all built-in features', url:'https://docs.python.org/3/tutorial/', cat:'CS'},
+  {icon:'🏆', name:'Art of Problem Solving', desc:'Olympiad-level math — competition prep, AMC/AIME problems and forums', url:'https://artofproblemsolving.com', cat:'Math'},
+  {icon:'📊', name:'Khan Academy Statistics', desc:'Probability, distributions, hypothesis testing, AP Stats prep', url:'https://www.khanacademy.org/math/statistics-probability', cat:'Math'},
+  {icon:'🔬', name:'Khan Academy Biology', desc:'Cell biology, genetics, evolution, ecology, molecular biology', url:'https://www.khanacademy.org/science/ap-biology', cat:'Science'},
+  {icon:'⚡', name:'Khan Academy AP Physics', desc:'Mechanics, E&M, waves, modern physics — full AP Physics 1 & 2 prep', url:'https://www.khanacademy.org/science/ap-physics-1', cat:'Science'},
+  {icon:'∫', name:'Khan Academy AP Calculus', desc:'Limits, derivatives, integrals, series — AP Calc AB and BC prep', url:'https://www.khanacademy.org/math/ap-calculus-bc', cat:'Math'},
+  {icon:'📝', name:'Quizlet', desc:'Flashcards and study sets for any topic — great for vocabulary and formulas', url:'https://quizlet.com', cat:'All'},
+  {icon:'🌐', name:'CollegeBoard AP Classroom', desc:'Official AP practice questions, FRQs, and scoring guidelines', url:'https://myap.collegeboard.org', cat:'AP'},
+];
+
+function renderResources() {
+  const cats = ['All','Math','Science','English','CS','AP'];
+  let activeCat = 'All';
+
+  function render(cat) {
+    activeCat = cat;
+    const list = RESOURCES.filter(r => cat === 'All' || r.cat === cat);
+    document.getElementById('resources-list').innerHTML = list.map(r => `
+      <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="resource-item" style="text-decoration:none;color:inherit">
+        <div class="resource-icon" style="background:var(--surface2)">${r.icon}</div>
+        <div class="resource-info">
+          <div class="r-name">${r.name}</div>
+          <div class="r-desc">${r.desc}</div>
+        </div>
+        <div style="color:var(--muted);font-size:1.1rem">↗</div>
+      </a>`).join('');
+  }
+
+  document.getElementById('page-resources').innerHTML = `
+    <div class="section-title" style="margin-bottom:16px">📖 Study Resources</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px" id="res-cats">
+      ${cats.map(c => `<button class="btn btn-ghost btn-sm ${c==='All'?'btn-primary':''}" onclick="filterRes('${c}',this)">${c}</button>`).join('')}
+    </div>
+    <div class="grid-2" id="resources-list"></div>
+  `;
+  window.filterRes = function(cat, el) {
+    document.querySelectorAll('#res-cats .btn').forEach(b => { b.classList.remove('btn-primary'); b.classList.add('btn-ghost'); });
+    el.classList.add('btn-primary'); el.classList.remove('btn-ghost');
+    render(cat);
+  };
+  render('All');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// MODALS — LOG SESSION
+// ═══════════════════════════════════════════════════════════════
+async function openLogModal(topicId) {
+  if (allTopics.length === 0) allTopics = await api('GET', '/topics');
+  const sel = document.getElementById('log-topic-id');
+  sel.innerHTML = allTopics.map(t => `<option value="${t.id}" ${t.id==topicId?'selected':''}>${t.subject_name}: ${t.name}</option>`).join('');
+  document.getElementById('log-date').value = new Date().toISOString().slice(0,10);
+  document.getElementById('log-minutes').value = '';
+  document.getElementById('log-notes').value = '';
+  openModal('log-modal');
+}
+
+async function submitLog() {
+  const topicId = +document.getElementById('log-topic-id').value;
+  const minutes = +document.getElementById('log-minutes').value;
+  const date = document.getElementById('log-date').value;
+  const notes = document.getElementById('log-notes').value;
+  if (!topicId || !minutes || !date) { toast('Fill in all required fields', 'red'); return; }
+  await api('POST', '/sessions', {topic_id: topicId, minutes_studied: minutes, date, notes});
+  closeModal('log-modal');
+  toast('✓ Session logged!', 'green');
+  if (currentPage === 'dashboard') loadDashboard();
+  else if (currentPage === 'weekly') loadWeekly();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// MODALS — SUBJECT
+// ═══════════════════════════════════════════════════════════════
+function openSubjectModal(id) {
+  document.getElementById('subject-edit-id').value = id || '';
+  document.getElementById('subject-modal-title').textContent = id ? 'Edit Subject' : 'New Subject';
+  if (id) {
+    const s = allSubjects.find(x => x.id == id);
+    if (s) {
+      document.getElementById('subj-name').value = s.name;
+      document.getElementById('subj-desc').value = s.description || '';
+      document.getElementById('subj-hours').value = s.weekly_hours_target;
+      document.getElementById('subj-color').value = s.color || '#4F46E5';
+    }
+  } else {
+    document.getElementById('subj-name').value = '';
+    document.getElementById('subj-desc').value = '';
+    document.getElementById('subj-hours').value = '3';
+    document.getElementById('subj-color').value = '#4F46E5';
+  }
+  openModal('subject-modal');
+}
+
+async function submitSubject() {
+  const id = document.getElementById('subject-edit-id').value;
+  const body = {
+    name: document.getElementById('subj-name').value,
+    description: document.getElementById('subj-desc').value,
+    weekly_hours_target: +document.getElementById('subj-hours').value,
+    color: document.getElementById('subj-color').value,
+  };
+  if (!body.name) { toast('Name is required', 'red'); return; }
+  if (id) await api('PUT', `/subjects/${id}`, body);
+  else await api('POST', '/subjects', body);
+  closeModal('subject-modal');
+  toast('✓ Subject saved', 'green');
+  loadSubjects();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// MODALS — TOPIC
+// ═══════════════════════════════════════════════════════════════
+async function openTopicModal(id) {
+  await populateSubjectDropdowns();
+  document.getElementById('topic-edit-id').value = id || '';
+  document.getElementById('topic-modal-title').textContent = id ? 'Edit Topic' : 'New Topic';
+  if (id) {
+    const t = allTopics.find(x => x.id == id) || await api('GET', `/topics/${id}`);
+    document.getElementById('topic-subject-id').value = t.subject_id;
+    document.getElementById('topic-name').value = t.name;
+    document.getElementById('topic-desc').value = t.description || '';
+    document.getElementById('topic-hours').value = t.planned_hours;
+    document.getElementById('topic-diff').value = t.difficulty_target;
+    document.getElementById('topic-due').value = t.due_date || '';
+    document.getElementById('topic-isap').checked = t.is_ap;
+  } else {
+    document.getElementById('topic-subject-id').value = allSubjects[0]?.id || '';
+    document.getElementById('topic-name').value = '';
+    document.getElementById('topic-desc').value = '';
+    document.getElementById('topic-hours').value = '5';
+    document.getElementById('topic-diff').value = '5';
+    document.getElementById('topic-due').value = '';
+    document.getElementById('topic-isap').checked = false;
+  }
+  openModal('topic-modal');
+}
+
+async function submitTopic() {
+  const id = document.getElementById('topic-edit-id').value;
+  const body = {
+    subject_id: +document.getElementById('topic-subject-id').value,
+    name: document.getElementById('topic-name').value,
+    description: document.getElementById('topic-desc').value,
+    planned_hours: +document.getElementById('topic-hours').value,
+    difficulty_target: +document.getElementById('topic-diff').value,
+    due_date: document.getElementById('topic-due').value || null,
+    is_ap: document.getElementById('topic-isap').checked,
+  };
+  if (!body.name || !body.subject_id) { toast('Name and Subject are required', 'red'); return; }
+  if (id) await api('PUT', `/topics/${id}`, body);
+  else await api('POST', '/topics', body);
+  closeModal('topic-modal');
+  toast('✓ Topic saved', 'green');
+  loadTopics();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// DELETE CONFIRM
+// ═══════════════════════════════════════════════════════════════
+let _deleteCallback = null;
+function confirmDelete(type, id, name) {
+  document.getElementById('confirm-title').textContent = `Delete ${type}?`;
+  document.getElementById('confirm-msg').textContent = `Are you sure you want to delete "${name}"? This cannot be undone.`;
+  _deleteCallback = async () => {
+    await api('DELETE', `/${type}s/${id}`);
+    closeModal('confirm-modal');
+    toast(`✓ ${type} deleted`);
+    if (type === 'subject') loadSubjects();
+    else { loadTopics(); showPage('topics'); }
+  };
+  document.getElementById('confirm-ok-btn').onclick = _deleteCallback;
+  openModal('confirm-modal');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════════════════════
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(el => {
+  el.addEventListener('click', e => { if (e.target === el) el.classList.remove('open'); });
+});
+
+function toast(msg, type='default') {
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.style.borderColor = type==='green'?'var(--green)':type==='red'?'var(--red)':'var(--border)';
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+
+async function populateSubjectDropdowns() {
+  if (allSubjects.length === 0) allSubjects = await api('GET', '/subjects');
+
+  // Topic filter in topics page
+  const filterSel = document.getElementById('topic-filter-subject');
+  const currentVal = filterSel.value;
+  filterSel.innerHTML = '<option value="">All Subjects</option>' +
+    allSubjects.map(s => `<option value="${s.id}" ${s.id==currentVal?'selected':''}>${s.name}</option>`).join('');
+
+  // Topic modal subject
+  const topicSel = document.getElementById('topic-subject-id');
+  if (topicSel) {
+    topicSel.innerHTML = allSubjects.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', async () => {
+  await loadDashboard();
+  allSubjects = await api('GET', '/subjects');
+  await populateSubjectDropdowns();
+});
+</script>
+</body>
+</html>
