@@ -1,5 +1,27 @@
 """
-Seed script: creates all default subjects and topics.
+Seed script — MHS (Union County Magnet High School) Sophomore Year Schedule.
+Based on the Academic Program Guide at mhs.ucvts.org
+
+Sophomore required courses:
+  Math:        Geometry/Trigonometry
+  Science:     Chemistry
+  English:     Early American Literature
+  Social Studies: US History I          ← new
+  CTE:         Intro to Engineering & Digital Modeling
+               + Civil Engineering Design (sem)
+               + Electrical Engineering Concepts (sem) ← new
+  World Lang:  Spanish II               ← new
+  Interdisciplinary: Financial Literacy (required 10th grade)
+  Visual Arts: Dance Appreciation       (required 10th grade)
+  Fitness/Health: Fitness II & Health II
+
+AP tracks preserved for upper years:
+  AP Calculus AB/BC, AP Chemistry, AP Physics C (Mech + E&M),
+  AP English Lit, AP English Lang, AP US History, AP Gov, AP European History,
+  AP Spanish Language & Culture, AP Spanish Literature & Culture,
+  AP Biology, AP Environmental Science, AP Psychology, AP Cybersecurity,
+  AP Economics (Macro/Micro), AP African American Studies
+
 Run: python seed.py
 """
 import os
@@ -13,137 +35,483 @@ from app.models import Subject, Topic, Mastery, TopicStatus
 
 Base.metadata.create_all(bind=engine)
 
+# ─────────────────────────────────────────────────────────────────────────────
+# SUBJECTS & TOPICS  (ordered by weekly study priority)
+# ─────────────────────────────────────────────────────────────────────────────
+
 SUBJECTS = [
+
+    # ── 1. MATH ───────────────────────────────────────────────────────────────
     {
         "name": "Math",
-        "description": "Algebra II, Pre-Calc, Trigonometry, Statistics, and AP Calculus",
+        "description": "Geometry/Trigonometry (soph) → Math Analysis → AP Calculus AB → AP Calculus BC",
         "weekly_hours_target": 5.0,
         "color": "#4F46E5",
         "topics": [
-            # Sophomore core
-            {"name": "Algebra II Review", "description": "Linear equations, quadratics, systems, inequalities", "planned_hours": 6, "difficulty_target": 4, "is_ap": False},
-            {"name": "Functions", "description": "Function notation, domain/range, transformations, composition, inverses", "planned_hours": 5, "difficulty_target": 4, "is_ap": False},
-            {"name": "Polynomials", "description": "Factoring, polynomial division, rational root theorem, graphing", "planned_hours": 5, "difficulty_target": 5, "is_ap": False},
-            {"name": "Exponents and Radicals", "description": "Laws of exponents, rational exponents, simplifying radicals", "planned_hours": 4, "difficulty_target": 4, "is_ap": False},
-            {"name": "Logarithms", "description": "Log properties, solving exponential/log equations, natural log, applications", "planned_hours": 5, "difficulty_target": 5, "is_ap": False},
-            {"name": "Trigonometry Basics", "description": "Unit circle, trig functions, identities, law of sines/cosines, graphing", "planned_hours": 6, "difficulty_target": 5, "is_ap": False},
-            {"name": "Probability and Statistics", "description": "Counting, probability rules, distributions, mean/variance, normal distribution", "planned_hours": 5, "difficulty_target": 5, "is_ap": False},
-            # AP Calculus AB
-            {"name": "Limits and Continuity", "description": "Definition of limit, limit laws, continuity, IVT, squeeze theorem", "planned_hours": 5, "difficulty_target": 6, "is_ap": True},
-            {"name": "Derivatives", "description": "Definition, power/product/quotient/chain rules, implicit diff, related rates", "planned_hours": 7, "difficulty_target": 7, "is_ap": True},
-            {"name": "Applications of Derivatives", "description": "Optimization, curve sketching, MVT, L'Hôpital's rule", "planned_hours": 6, "difficulty_target": 7, "is_ap": True},
-            {"name": "Integrals", "description": "Riemann sums, FTC, u-substitution, area and accumulation", "planned_hours": 7, "difficulty_target": 7, "is_ap": True},
-            {"name": "Applications of Integrals", "description": "Area between curves, volumes of revolution, average value", "planned_hours": 5, "difficulty_target": 7, "is_ap": True},
-            # AP Calculus BC extras
-            {"name": "Series and Sequences", "description": "Convergence tests, Taylor/Maclaurin series, power series, radius of convergence", "planned_hours": 8, "difficulty_target": 9, "is_ap": True},
-            {"name": "Parametric and Polar Equations", "description": "Derivatives and integrals in parametric/polar form, arc length", "planned_hours": 5, "difficulty_target": 8, "is_ap": True},
+            # ── Geometry/Trigonometry (sophomore required) ──
+            {"name": "Proofs and Logical Reasoning",
+             "description": "Inductive/deductive reasoning, conditional statements, two-column and paragraph proofs, postulates, theorems",
+             "planned_hours": 4, "difficulty_target": 4, "is_ap": False},
+            {"name": "Lines and Angles",
+             "description": "Parallel lines, transversals, angle pairs (alternate interior, co-interior, corresponding), perpendicular lines, angle bisectors",
+             "planned_hours": 3, "difficulty_target": 3, "is_ap": False},
+            {"name": "Triangles and Congruence",
+             "description": "Triangle congruence (SSS, SAS, ASA, AAS, HL), isoceles triangles, angle sum, exterior angles, triangle inequality",
+             "planned_hours": 5, "difficulty_target": 4, "is_ap": False},
+            {"name": "Similarity and Proportions",
+             "description": "Similar polygons, AA/SAS/SSS similarity, scale factor, proportional sides, mid-segment theorem, dilations",
+             "planned_hours": 4, "difficulty_target": 4, "is_ap": False},
+            {"name": "Right Triangles and Pythagorean Theorem",
+             "description": "Pythagorean theorem and converse, special right triangles (30-60-90, 45-45-90), geometric mean, altitude to hypotenuse",
+             "planned_hours": 4, "difficulty_target": 4, "is_ap": False},
+            {"name": "Polygons and Quadrilaterals",
+             "description": "Interior/exterior angle sums, parallelograms, rectangles, rhombi, squares, trapezoids, kites — properties and proofs",
+             "planned_hours": 4, "difficulty_target": 4, "is_ap": False},
+            {"name": "Circles",
+             "description": "Arc/chord/tangent/secant theorems, central and inscribed angles, arc length, sector area, equation of a circle",
+             "planned_hours": 5, "difficulty_target": 5, "is_ap": False},
+            {"name": "Area and Perimeter",
+             "description": "Area formulas for triangles, quadrilaterals, regular polygons; composite figures; effects of scaling",
+             "planned_hours": 3, "difficulty_target": 3, "is_ap": False},
+            {"name": "Surface Area and Volume",
+             "description": "Prisms, pyramids, cylinders, cones, spheres — nets, lateral/total surface area, volume, cross-sections, Cavalieri's principle",
+             "planned_hours": 4, "difficulty_target": 4, "is_ap": False},
+            {"name": "Transformations and Symmetry",
+             "description": "Translations, reflections, rotations, dilations, compositions, congruence/similarity transformations, symmetry lines and rotational symmetry",
+             "planned_hours": 3, "difficulty_target": 4, "is_ap": False},
+            {"name": "Trigonometric Ratios (Right Triangle)",
+             "description": "SOH-CAH-TOA, inverse trig, angle of elevation/depression, solving right triangles, applications",
+             "planned_hours": 4, "difficulty_target": 4, "is_ap": False},
+            {"name": "Unit Circle and Trigonometric Functions",
+             "description": "Radian measure, unit circle, sin/cos/tan for all quadrants, reference angles, trig graphs and periods",
+             "planned_hours": 5, "difficulty_target": 5, "is_ap": False},
+            {"name": "Law of Sines and Law of Cosines",
+             "description": "Ambiguous case (SSA), area formula (½ab sin C), solving oblique triangles, real-world applications",
+             "planned_hours": 4, "difficulty_target": 5, "is_ap": False},
+            {"name": "Discrete Math and Combinatorics",
+             "description": "Iteration, recursion, mathematical induction, counting principles, permutations, combinations",
+             "planned_hours": 3, "difficulty_target": 5, "is_ap": False},
+            # ── AP Calculus AB ──
+            {"name": "AP Calc: Limits and Continuity",
+             "description": "Definition of limit, limit laws, squeeze theorem, one-sided limits, IVT, epsilon-delta (intro)",
+             "planned_hours": 5, "difficulty_target": 6, "is_ap": True},
+            {"name": "AP Calc: Derivatives",
+             "description": "Power/product/quotient/chain rules, implicit differentiation, higher-order derivatives, related rates",
+             "planned_hours": 7, "difficulty_target": 7, "is_ap": True},
+            {"name": "AP Calc: Applications of Derivatives",
+             "description": "Optimization, curve sketching (inc/dec, concavity, extrema), MVT, L'Hôpital's rule",
+             "planned_hours": 6, "difficulty_target": 7, "is_ap": True},
+            {"name": "AP Calc: Integrals",
+             "description": "Riemann sums, FTC Parts I & II, u-substitution, definite/indefinite integrals, net change theorem",
+             "planned_hours": 7, "difficulty_target": 7, "is_ap": True},
+            {"name": "AP Calc: Applications of Integrals",
+             "description": "Area between curves, volumes of revolution (disk/washer/shell), average value, accumulation",
+             "planned_hours": 5, "difficulty_target": 7, "is_ap": True},
+            # ── AP Calculus BC extras ──
+            {"name": "AP Calc BC: Series and Sequences",
+             "description": "Convergence tests (integral, comparison, ratio, alternating), Taylor/Maclaurin series, power series, interval of convergence",
+             "planned_hours": 8, "difficulty_target": 9, "is_ap": True},
+            {"name": "AP Calc BC: Parametric, Polar, and Vectors",
+             "description": "dy/dx for parametric, arc length, polar area, vector-valued functions",
+             "planned_hours": 5, "difficulty_target": 8, "is_ap": True},
         ],
     },
+
+    # ── 2. CHEMISTRY ──────────────────────────────────────────────────────────
     {
-        "name": "Science",
-        "description": "Chemistry, Biology, Physics, and AP-level courses",
+        "name": "Chemistry",
+        "description": "Sophomore required: General Chemistry (rigorous) + AP Chemistry track (junior/senior)",
         "weekly_hours_target": 5.0,
         "color": "#059669",
         "topics": [
-            # Sophomore honors
-            {"name": "Chemistry Measurement and Units", "description": "SI units, significant figures, dimensional analysis, scientific notation", "planned_hours": 3, "difficulty_target": 3, "is_ap": False},
-            {"name": "Atomic Structure", "description": "Protons/neutrons/electrons, Bohr model, quantum numbers, electron configuration", "planned_hours": 5, "difficulty_target": 4, "is_ap": False},
-            {"name": "Periodic Trends", "description": "Atomic radius, ionization energy, electronegativity, effective nuclear charge", "planned_hours": 4, "difficulty_target": 4, "is_ap": False},
-            {"name": "Chemical Bonding", "description": "Ionic, covalent, metallic bonds; VSEPR; Lewis structures; IMFs", "planned_hours": 5, "difficulty_target": 5, "is_ap": False},
-            {"name": "Stoichiometry", "description": "Mole concept, molar mass, balancing equations, limiting reagent, percent yield", "planned_hours": 5, "difficulty_target": 5, "is_ap": False},
-            {"name": "Biology Cells and Genetics", "description": "Cell organelles, mitosis, meiosis, Mendelian genetics, DNA replication, central dogma", "planned_hours": 6, "difficulty_target": 4, "is_ap": False},
-            {"name": "Intro Physics Motion and Forces", "description": "Kinematics, Newton's laws, projectile motion, friction, circular motion", "planned_hours": 5, "difficulty_target": 5, "is_ap": False},
-            # AP Chemistry
-            {"name": "AP Chemistry Thermodynamics", "description": "Enthalpy, entropy, Gibbs free energy, Hess's law, calorimetry, spontaneity", "planned_hours": 8, "difficulty_target": 7, "is_ap": True},
-            {"name": "AP Chemistry Kinetics", "description": "Rate laws, reaction mechanisms, Arrhenius equation, catalysis, half-life", "planned_hours": 7, "difficulty_target": 7, "is_ap": True},
-            {"name": "AP Chemistry Equilibrium", "description": "Le Chatelier's principle, Keq, Kp, Ka/Kb, pH, buffers, Henderson-Hasselbalch", "planned_hours": 8, "difficulty_target": 8, "is_ap": True},
-            {"name": "AP Chemistry Electrochemistry", "description": "Redox reactions, galvanic cells, Nernst equation, electrolysis, standard potentials", "planned_hours": 6, "difficulty_target": 8, "is_ap": True},
-            # AP Physics 1
-            {"name": "AP Physics 1: Mechanics", "description": "Kinematics, Newton's laws, energy, momentum, rotational motion, oscillations, waves", "planned_hours": 10, "difficulty_target": 7, "is_ap": True},
-            # AP Physics 2
-            {"name": "AP Physics 2: E&M and Modern", "description": "Electric fields, circuits, magnetism, optics, thermodynamics, quantum/nuclear physics", "planned_hours": 10, "difficulty_target": 8, "is_ap": True},
+            # ── Sophomore Chemistry (required) ──
+            {"name": "Measurement, Sig Figs, and Scientific Notation",
+             "description": "SI units, dimensional analysis, significant figures, scientific notation, percent error, lab techniques",
+             "planned_hours": 3, "difficulty_target": 3, "is_ap": False},
+            {"name": "Atomic Structure",
+             "description": "Protons/neutrons/electrons, Bohr model, quantum numbers, electron configuration, orbital notation, isotopes",
+             "planned_hours": 5, "difficulty_target": 4, "is_ap": False},
+            {"name": "Periodic Trends",
+             "description": "Atomic radius, ionization energy, electronegativity, electron affinity, Zeff, effective nuclear charge, periodic families",
+             "planned_hours": 4, "difficulty_target": 4, "is_ap": False},
+            {"name": "Chemical Bonding and VSEPR",
+             "description": "Ionic/covalent/metallic bonds, Lewis structures, VSEPR, molecular geometry, polarity, IMFs (H-bonding, LDF, dipole-dipole)",
+             "planned_hours": 5, "difficulty_target": 5, "is_ap": False},
+            {"name": "Stoichiometry and Mole Concept",
+             "description": "Molar mass, Avogadro's number, balancing equations, mole ratios, limiting reagent, percent yield, empirical/molecular formula",
+             "planned_hours": 5, "difficulty_target": 5, "is_ap": False},
+            {"name": "States of Matter and Gas Laws",
+             "description": "Kinetic molecular theory, Boyle's/Charles'/Gay-Lussac's laws, combined gas law, ideal gas law (PV=nRT), Dalton's law",
+             "planned_hours": 5, "difficulty_target": 5, "is_ap": False},
+            {"name": "Solutions, Concentration, and Colligative Properties",
+             "description": "Molarity, dilution, solubility rules, dissolution process, boiling point elevation, freezing point depression, osmosis",
+             "planned_hours": 4, "difficulty_target": 5, "is_ap": False},
+            {"name": "Reaction Types and Net Ionic Equations",
+             "description": "Synthesis, decomposition, single/double displacement, combustion; activity series, solubility rules, net ionic equations",
+             "planned_hours": 4, "difficulty_target": 5, "is_ap": False},
+            {"name": "Acids, Bases, and pH",
+             "description": "Arrhenius/Brønsted-Lowry definitions, pH/pOH, strong vs weak acids, neutralization, titration basics",
+             "planned_hours": 4, "difficulty_target": 5, "is_ap": False},
+            {"name": "Thermochemistry and Calorimetry",
+             "description": "Exo/endothermic reactions, enthalpy, Hess's law, q = mcΔT, bomb calorimetry, heat of reaction",
+             "planned_hours": 4, "difficulty_target": 5, "is_ap": False},
+            # ── AP Chemistry ──
+            {"name": "AP Chemistry: Thermodynamics",
+             "description": "ΔG = ΔH − TΔS, entropy, spontaneity, standard free energy, ΔG° = −RT ln K, coupled reactions",
+             "planned_hours": 8, "difficulty_target": 7, "is_ap": True},
+            {"name": "AP Chemistry: Kinetics",
+             "description": "Rate laws, integrated rate laws (0th/1st/2nd order), half-life, Arrhenius equation, reaction mechanisms, catalysis",
+             "planned_hours": 7, "difficulty_target": 7, "is_ap": True},
+            {"name": "AP Chemistry: Equilibrium",
+             "description": "Le Chatelier's principle, Keq, Kp, Ka/Kb, Henderson-Hasselbalch, buffers, solubility equilibrium (Ksp)",
+             "planned_hours": 8, "difficulty_target": 8, "is_ap": True},
+            {"name": "AP Chemistry: Electrochemistry",
+             "description": "Galvanic vs electrolytic cells, standard reduction potentials, Nernst equation, Faraday's laws, electrolysis calculations",
+             "planned_hours": 6, "difficulty_target": 8, "is_ap": True},
         ],
     },
+
+    # ── 3. ENGLISH ────────────────────────────────────────────────────────────
     {
         "name": "English",
-        "description": "Reading, writing, rhetoric, grammar, and AP Language & Literature",
+        "description": "Early American Literature (soph required) — colonial through Reconstruction + AP English tracks",
         "weekly_hours_target": 4.0,
         "color": "#DC2626",
         "topics": [
-            {"name": "Close Reading", "description": "Annotation strategies, identifying tone, diction, syntax, figurative language", "planned_hours": 4, "difficulty_target": 4, "is_ap": False},
-            {"name": "Literary Analysis", "description": "Theme, character, plot structure, narrative techniques, symbolism, archetypes", "planned_hours": 5, "difficulty_target": 5, "is_ap": False},
-            {"name": "Rhetorical Analysis", "description": "SOAPS, ethos/pathos/logos, rhetorical devices (anaphora, chiasmus, etc.), analyzing speeches/essays", "planned_hours": 5, "difficulty_target": 5, "is_ap": False},
-            {"name": "Argument Essay Writing", "description": "Thesis development, evidence and reasoning, counterargument, synthesis", "planned_hours": 6, "difficulty_target": 6, "is_ap": False},
-            {"name": "Grammar and Syntax", "description": "Sentence structure, punctuation, comma splices, parallel structure, modifiers, voice", "planned_hours": 4, "difficulty_target": 4, "is_ap": False},
-            {"name": "Vocabulary Roots", "description": "Greek/Latin roots, prefixes/suffixes, academic vocabulary, context clues", "planned_hours": 3, "difficulty_target": 3, "is_ap": False},
-            # AP English Language
-            {"name": "AP Language: Synthesis Essay", "description": "Reading 6-7 sources, forming an argument, incorporating evidence, citing sources", "planned_hours": 7, "difficulty_target": 7, "is_ap": True},
-            {"name": "AP Language: Free Response", "description": "Rhetorical analysis essay, argument essay, timed writing practice", "planned_hours": 6, "difficulty_target": 7, "is_ap": True},
+            # ── Early American Literature (Sophomore required) ──
+            {"name": "Native American Literature and Contact",
+             "description": "Oral traditions, creation myths, primary sources from contact period, themes of land and identity",
+             "planned_hours": 3, "difficulty_target": 4, "is_ap": False},
+            {"name": "Colonial and Puritan Writing",
+             "description": "Bradford, Winthrop, Bradstreet, Edwards — sermon structure, typology, jeremiad, close reading of primary texts",
+             "planned_hours": 4, "difficulty_target": 4, "is_ap": False},
+            {"name": "Revolutionary Era Literature",
+             "description": "Paine, Jefferson, Franklin, Phillis Wheatley — rhetoric of revolution, Declaration analysis, Enlightenment influence",
+             "planned_hours": 4, "difficulty_target": 5, "is_ap": False},
+            {"name": "Romanticism and Transcendentalism",
+             "description": "Emerson, Thoreau, Poe, Hawthorne, Melville — themes of nature, individualism, the Gothic, symbolism, allegory",
+             "planned_hours": 5, "difficulty_target": 5, "is_ap": False},
+            {"name": "Antebellum and Abolitionist Writing",
+             "description": "Douglass Narrative, Stowe, Harriet Jacobs — voice, testimony, narrative structure, slavery's rhetoric",
+             "planned_hours": 4, "difficulty_target": 5, "is_ap": False},
+            {"name": "Civil War and Reconstruction Literature",
+             "description": "Lincoln's speeches, Whitman's poetry, Dickinson, regional realism — rhetoric analysis and historical context",
+             "planned_hours": 4, "difficulty_target": 5, "is_ap": False},
+            {"name": "Literary Analysis and Close Reading",
+             "description": "Thesis development, textual evidence, TPCASTT for poetry, literary devices (irony, symbol, tone, diction), annotation",
+             "planned_hours": 5, "difficulty_target": 5, "is_ap": False},
+            {"name": "Essay Writing and MLA Documentation",
+             "description": "Analytical essay structure, MLA 9th edition citations, integrating quotes, revision strategies, research paper",
+             "planned_hours": 4, "difficulty_target": 5, "is_ap": False},
+            {"name": "Grammar, Syntax, and Style",
+             "description": "Sentence structure, comma splices, dangling modifiers, parallel structure, semicolons, active vs passive voice",
+             "planned_hours": 3, "difficulty_target": 4, "is_ap": False},
+            # ── AP English ──
+            {"name": "AP English Literature and Composition",
+             "description": "Poetry/drama/fiction analysis, free-response essays, open-ended Q3, prose passage Q2, AP exam strategies",
+             "planned_hours": 8, "difficulty_target": 8, "is_ap": True},
+            {"name": "AP English Language and Composition",
+             "description": "Synthesis essay (6-7 sources), rhetorical analysis essay, argument essay, ethos/pathos/logos, AP exam FRQ",
+             "planned_hours": 7, "difficulty_target": 7, "is_ap": True},
         ],
     },
+
+    # ── 4. US HISTORY I ───────────────────────────────────────────────────────
+    {
+        "name": "US History I",
+        "description": "Required sophomore: colonial America through Industrial Growth and Gilded Age (integrated with Early American Lit)",
+        "weekly_hours_target": 3.5,
+        "color": "#B45309",
+        "topics": [
+            {"name": "Colonial America and European Settlement",
+             "description": "Spanish/French/British colonization, Jamestown, Plymouth, New England/Middle/Southern colonies, Native American interactions",
+             "planned_hours": 4, "difficulty_target": 3, "is_ap": False},
+            {"name": "Road to Revolution",
+             "description": "Taxation without representation, Stamp Act, Boston Massacre, Tea Act, committees of correspondence, first Continental Congress",
+             "planned_hours": 4, "difficulty_target": 4, "is_ap": False},
+            {"name": "The American Revolution",
+             "description": "Declaration of Independence, key battles, Valley Forge, French alliance, Treaty of Paris 1783, loyalists and Patriots",
+             "planned_hours": 4, "difficulty_target": 4, "is_ap": False},
+            {"name": "The Constitution and Founding",
+             "description": "Articles of Confederation failures, Constitutional Convention, federalism, separation of powers, Bill of Rights, ratification debate",
+             "planned_hours": 5, "difficulty_target": 4, "is_ap": False},
+            {"name": "Early Republic and Jeffersonian Era",
+             "description": "Washington's presidency, Hamilton vs Jefferson, XYZ Affair, Louisiana Purchase, Marbury v. Madison, War of 1812",
+             "planned_hours": 4, "difficulty_target": 4, "is_ap": False},
+            {"name": "Jacksonian Era and Manifest Destiny",
+             "description": "Jacksonian democracy, Indian Removal Act/Trail of Tears, Manifest Destiny, Texas annexation, Mexican-American War",
+             "planned_hours": 4, "difficulty_target": 4, "is_ap": False},
+            {"name": "Slavery, Abolitionism, and Sectional Crisis",
+             "description": "Slavery's expansion, Missouri Compromise, Dred Scott, Underground Railroad, abolitionist movement, Bleeding Kansas",
+             "planned_hours": 5, "difficulty_target": 5, "is_ap": False},
+            {"name": "The Civil War",
+             "description": "Causes, secession, key battles (Bull Run, Antietam, Gettysburg), Emancipation Proclamation, military strategies, Appomattox",
+             "planned_hours": 5, "difficulty_target": 4, "is_ap": False},
+            {"name": "Reconstruction and the Gilded Age",
+             "description": "Reconstruction plans, 13th/14th/15th Amendments, Freedmen's Bureau, Compromise of 1877, Industrialization, immigration",
+             "planned_hours": 4, "difficulty_target": 4, "is_ap": False},
+            # ── AP US History (senior elective) ──
+            {"name": "AP United States History",
+             "description": "Full AP USH course: DBQ, LEQ, SAQ, chronological reasoning, periodization, primary source analysis, AP exam prep",
+             "planned_hours": 10, "difficulty_target": 8, "is_ap": True},
+            {"name": "AP U.S. Government and Politics",
+             "description": "Constitution, institutions (Congress/POTUS/SCOTUS), civil rights, political parties, public policy, AP exam FRQ",
+             "planned_hours": 8, "difficulty_target": 7, "is_ap": True},
+        ],
+    },
+
+    # ── 5. ENGINEERING & DESIGN (CTE) ─────────────────────────────────────────
+    {
+        "name": "Engineering and Design",
+        "description": "Required CTE: Intro to Engineering & Digital Modeling + Civil Engineering Design + Electrical Engineering Concepts",
+        "weekly_hours_target": 3.0,
+        "color": "#0891B2",
+        "topics": [
+            {"name": "Engineering Design Process",
+             "description": "Problem definition, brainstorming, prototyping, testing, iteration, engineer's notebook, design documentation",
+             "planned_hours": 3, "difficulty_target": 3, "is_ap": False},
+            {"name": "CAD and 3D Parametric Modeling",
+             "description": "Fusion 360 basics, parametric constraints, 3D sketching, part design, assemblies, rendering — Autodesk Fusion 360 Certification prep",
+             "planned_hours": 5, "difficulty_target": 4, "is_ap": False},
+            {"name": "Mechanical and Structural Engineering",
+             "description": "Forces, statics, truss analysis, materials (stress/strain/Young's modulus), safety factors, load paths",
+             "planned_hours": 4, "difficulty_target": 5, "is_ap": False},
+            {"name": "Civil Engineering and Urban Planning",
+             "description": "Mapping, zoning ordinances, truss structures, transportation design, community planning, codes and ethics",
+             "planned_hours": 4, "difficulty_target": 4, "is_ap": False},
+            {"name": "Electrical Circuits and Ohm's Law",
+             "description": "DC circuits, series/parallel, Ohm's Law, Kirchhoff's laws, semiconductors, digital logic intro, sensors and microprocessors",
+             "planned_hours": 5, "difficulty_target": 5, "is_ap": False},
+            {"name": "Prototyping and Makerspace",
+             "description": "3D printing, CNC machining, laser cutting, physical prototyping, iterative design, design reviews",
+             "planned_hours": 3, "difficulty_target": 3, "is_ap": False},
+            {"name": "Engineering Ethics and Professional Practice",
+             "description": "Codes of ethics (NSPE), case studies, intellectual property, safety and human factors, professional responsibilities",
+             "planned_hours": 2, "difficulty_target": 3, "is_ap": False},
+        ],
+    },
+
+    # ── 6. SPANISH II ─────────────────────────────────────────────────────────
+    {
+        "name": "Spanish II",
+        "description": "Required world language: Spanish II (soph) → Spanish III → AP Spanish Language & Culture",
+        "weekly_hours_target": 3.0,
+        "color": "#7C3AED",
+        "topics": [
+            {"name": "Spanish II: Preterite Tense",
+             "description": "Regular/irregular preterite conjugations (ser/ir/hacer/tener/estar/ver/dar), trigger words, uses vs. imperfect",
+             "planned_hours": 4, "difficulty_target": 4, "is_ap": False},
+            {"name": "Spanish II: Imperfect Tense",
+             "description": "Regular/irregular imperfect (ir/ser/ver), uses — description, habitual past, interrupted actions, contrast with preterite",
+             "planned_hours": 4, "difficulty_target": 4, "is_ap": False},
+            {"name": "Spanish II: Direct and Indirect Object Pronouns",
+             "description": "DOP/IOP placement, double object pronouns, commands with pronouns, gustar-like verbs",
+             "planned_hours": 3, "difficulty_target": 4, "is_ap": False},
+            {"name": "Spanish II: Reflexive Verbs and Daily Routine",
+             "description": "Reflexive pronouns, daily routine vocabulary, reciprocal verbs, verbs that change meaning with reflexive",
+             "planned_hours": 3, "difficulty_target": 3, "is_ap": False},
+            {"name": "Spanish II: Future and Conditional",
+             "description": "Simple future, irregular stems (tener/poder/salir), conditional tense, probability in present/past, si clauses (intro)",
+             "planned_hours": 4, "difficulty_target": 5, "is_ap": False},
+            {"name": "Spanish II: Subjunctive Mood (Intro)",
+             "description": "Present subjunctive formation, WEIRDO categories, noun clauses, expressions of doubt/hope/wish/emotion",
+             "planned_hours": 4, "difficulty_target": 5, "is_ap": False},
+            {"name": "Spanish II: Reading and Cultural Contexts",
+             "description": "Intermediate reading passages, Hispanic culture (UCVTS regions), interpersonal communication, presentational skills",
+             "planned_hours": 3, "difficulty_target": 4, "is_ap": False},
+            # ── AP Spanish ──
+            {"name": "AP Spanish Language and Culture",
+             "description": "Six themes (beauty/science/families/global challenges/identity/public life), all four skills, AP exam tasks",
+             "planned_hours": 10, "difficulty_target": 7, "is_ap": True},
+            {"name": "AP Spanish Literature and Culture",
+             "description": "Required reading list (Spain, Latin America, US Hispanic lit), literary analysis in Spanish, AP exam essays",
+             "planned_hours": 10, "difficulty_target": 8, "is_ap": True},
+        ],
+    },
+
+    # ── 7. COMPUTER SCIENCE ───────────────────────────────────────────────────
     {
         "name": "Computer Science",
-        "description": "Python programming, data structures, algorithms, SQL, and CS concepts",
-        "weekly_hours_target": 4.0,
+        "description": "Supplemental/elective — Python, algorithms, OOP (supports engineering and CTE track; intro programming in junior CTE)",
+        "weekly_hours_target": 2.0,
         "color": "#D97706",
         "topics": [
-            {"name": "Python Basics", "description": "Variables, data types, operators, input/output, conditionals, basic syntax", "planned_hours": 4, "difficulty_target": 2, "is_ap": False},
-            {"name": "Loops and Functions", "description": "for/while loops, defining functions, parameters, return values, scope", "planned_hours": 4, "difficulty_target": 3, "is_ap": False},
-            {"name": "Lists and Dictionaries", "description": "List methods, slicing, dictionaries, tuples, sets, comprehensions, iteration", "planned_hours": 4, "difficulty_target": 3, "is_ap": False},
-            {"name": "Debugging", "description": "Reading tracebacks, common errors, print debugging, using an IDE debugger", "planned_hours": 3, "difficulty_target": 3, "is_ap": False},
-            {"name": "Algorithms", "description": "Big O notation, binary search, sorting algorithms, recursion, stacks/queues", "planned_hours": 6, "difficulty_target": 6, "is_ap": False},
-            {"name": "SQL Basics", "description": "SELECT, WHERE, JOIN, GROUP BY, aggregate functions, primary/foreign keys", "planned_hours": 4, "difficulty_target": 4, "is_ap": False},
-            # AP CS A equivalent
-            {"name": "Object-Oriented Programming", "description": "Classes, objects, inheritance, polymorphism, encapsulation, interfaces", "planned_hours": 6, "difficulty_target": 6, "is_ap": True},
-            {"name": "Advanced Algorithms", "description": "Dynamic programming, graph algorithms, tree traversal, hash tables, complexity analysis", "planned_hours": 8, "difficulty_target": 8, "is_ap": True},
+            {"name": "Python Basics",
+             "description": "Variables, data types, operators, input/output, conditionals, syntax, type conversion",
+             "planned_hours": 4, "difficulty_target": 2, "is_ap": False},
+            {"name": "Loops and Functions",
+             "description": "for/while loops, range, defining functions, parameters, return values, scope, recursion intro",
+             "planned_hours": 4, "difficulty_target": 3, "is_ap": False},
+            {"name": "Lists and Dictionaries",
+             "description": "List methods, slicing, 2D lists, dictionaries, sets, tuples, list comprehensions, iteration patterns",
+             "planned_hours": 4, "difficulty_target": 3, "is_ap": False},
+            {"name": "Debugging and Testing",
+             "description": "Reading tracebacks, common runtime/logic errors, print debugging, assertions, test cases",
+             "planned_hours": 3, "difficulty_target": 3, "is_ap": False},
+            {"name": "Algorithms and Big O",
+             "description": "Binary search, bubble/selection/insertion/merge/quick sort, time/space complexity, recursion, stacks, queues",
+             "planned_hours": 6, "difficulty_target": 6, "is_ap": False},
+            {"name": "SQL Basics",
+             "description": "SELECT/WHERE/ORDER BY, JOINs, GROUP BY, aggregate functions, primary/foreign keys, schema design",
+             "planned_hours": 4, "difficulty_target": 4, "is_ap": False},
+            {"name": "Object-Oriented Programming",
+             "description": "Classes, objects, __init__, methods, inheritance, polymorphism, encapsulation, dunder methods",
+             "planned_hours": 6, "difficulty_target": 6, "is_ap": True},
+            {"name": "Advanced Algorithms and Data Structures",
+             "description": "Dynamic programming, graphs (BFS/DFS/Dijkstra), trees, hash tables, heaps, NP-completeness intro",
+             "planned_hours": 8, "difficulty_target": 8, "is_ap": True},
+        ],
+    },
+
+    # ── 8. FINANCIAL LITERACY ─────────────────────────────────────────────────
+    {
+        "name": "Financial Literacy",
+        "description": "Required 10th grade course (NJ graduation requirement) — banking, credit, investing, insurance",
+        "weekly_hours_target": 1.0,
+        "color": "#16A34A",
+        "topics": [
+            {"name": "Banking and Budgeting",
+             "description": "Checking/savings accounts, compound interest, budgeting methods (50/30/20), FDIC, bank fees",
+             "planned_hours": 2, "difficulty_target": 2, "is_ap": False},
+            {"name": "Credit Cards and Debt Management",
+             "description": "APR, credit scores (FICO), minimum payments, good vs bad debt, debt-to-income ratio, credit reports",
+             "planned_hours": 2, "difficulty_target": 3, "is_ap": False},
+            {"name": "Investing and Building Net Worth",
+             "description": "Stocks, bonds, mutual funds, ETFs, index funds, 401(k)/Roth IRA, compound growth, risk tolerance",
+             "planned_hours": 3, "difficulty_target": 4, "is_ap": False},
+            {"name": "Insurance and Identity Theft",
+             "description": "Health/auto/renters insurance, deductibles/premiums/co-pays, identity theft prevention, phishing, fraud",
+             "planned_hours": 2, "difficulty_target": 2, "is_ap": False},
         ],
     },
 ]
 
-# Due dates — spread over the summer (roughly 10 weeks)
+# ─────────────────────────────────────────────────────────────────────────────
+# DUE DATE SCHEDULE  (week offset from today, day offset)
+# Summer study plan: Aug 1 start of school year targeted
+# ─────────────────────────────────────────────────────────────────────────────
 START = date.today() + timedelta(days=3)
 
 
-def make_due_date(week: int, day: int = 4) -> date:
+def make_due(week: int, day: int = 4) -> date:
     return START + timedelta(weeks=week, days=day)
 
 
-# Topic due date schedule (week offset, day offset)
 DUE_SCHEDULE = {
-    # Math
-    "Algebra II Review": (1, 0), "Functions": (2, 0), "Polynomials": (3, 0),
-    "Exponents and Radicals": (3, 4), "Logarithms": (4, 0), "Trigonometry Basics": (5, 0),
-    "Probability and Statistics": (5, 4), "Limits and Continuity": (6, 0),
-    "Derivatives": (7, 0), "Applications of Derivatives": (7, 4),
-    "Integrals": (8, 0), "Applications of Integrals": (8, 4),
-    "Series and Sequences": (9, 0), "Parametric and Polar Equations": (9, 4),
-    # Science
-    "Chemistry Measurement and Units": (1, 2), "Atomic Structure": (2, 2),
-    "Periodic Trends": (3, 2), "Chemical Bonding": (4, 2), "Stoichiometry": (5, 2),
-    "Biology Cells and Genetics": (6, 2), "Intro Physics Motion and Forces": (6, 5),
-    "AP Chemistry Thermodynamics": (7, 2), "AP Chemistry Kinetics": (7, 5),
-    "AP Chemistry Equilibrium": (8, 2), "AP Chemistry Electrochemistry": (8, 5),
-    "AP Physics 1: Mechanics": (9, 2), "AP Physics 2: E&M and Modern": (9, 5),
+    # Math — Geometry/Trig topics front-loaded; AP Calc later
+    "Proofs and Logical Reasoning": (1, 0),
+    "Lines and Angles": (1, 4),
+    "Triangles and Congruence": (2, 0),
+    "Similarity and Proportions": (2, 4),
+    "Right Triangles and Pythagorean Theorem": (3, 0),
+    "Polygons and Quadrilaterals": (3, 4),
+    "Circles": (4, 0),
+    "Area and Perimeter": (4, 4),
+    "Surface Area and Volume": (5, 0),
+    "Transformations and Symmetry": (5, 4),
+    "Trigonometric Ratios (Right Triangle)": (6, 0),
+    "Unit Circle and Trigonometric Functions": (6, 4),
+    "Law of Sines and Law of Cosines": (7, 0),
+    "Discrete Math and Combinatorics": (7, 4),
+    "AP Calc: Limits and Continuity": (8, 0),
+    "AP Calc: Derivatives": (8, 4),
+    "AP Calc: Applications of Derivatives": (9, 0),
+    "AP Calc: Integrals": (9, 4),
+    "AP Calc: Applications of Integrals": (10, 0),
+    "AP Calc BC: Series and Sequences": (10, 4),
+    "AP Calc BC: Parametric, Polar, and Vectors": (11, 0),
+
+    # Chemistry
+    "Measurement, Sig Figs, and Scientific Notation": (1, 1),
+    "Atomic Structure": (2, 1),
+    "Periodic Trends": (3, 1),
+    "Chemical Bonding and VSEPR": (4, 1),
+    "Stoichiometry and Mole Concept": (5, 1),
+    "States of Matter and Gas Laws": (6, 1),
+    "Solutions, Concentration, and Colligative Properties": (7, 1),
+    "Reaction Types and Net Ionic Equations": (7, 5),
+    "Acids, Bases, and pH": (8, 1),
+    "Thermochemistry and Calorimetry": (8, 5),
+    "AP Chemistry: Thermodynamics": (9, 1),
+    "AP Chemistry: Kinetics": (9, 5),
+    "AP Chemistry: Equilibrium": (10, 1),
+    "AP Chemistry: Electrochemistry": (10, 5),
+
     # English
-    "Close Reading": (1, 3), "Literary Analysis": (2, 3), "Rhetorical Analysis": (3, 3),
-    "Argument Essay Writing": (4, 3), "Grammar and Syntax": (4, 6),
-    "Vocabulary Roots": (5, 3), "AP Language: Synthesis Essay": (7, 3),
-    "AP Language: Free Response": (8, 3),
+    "Native American Literature and Contact": (1, 2),
+    "Colonial and Puritan Writing": (2, 2),
+    "Revolutionary Era Literature": (3, 2),
+    "Romanticism and Transcendentalism": (4, 2),
+    "Antebellum and Abolitionist Writing": (5, 2),
+    "Civil War and Reconstruction Literature": (6, 2),
+    "Literary Analysis and Close Reading": (6, 5),
+    "Essay Writing and MLA Documentation": (7, 2),
+    "Grammar, Syntax, and Style": (7, 5),
+    "AP English Literature and Composition": (9, 2),
+    "AP English Language and Composition": (9, 5),
+
+    # US History I
+    "Colonial America and European Settlement": (1, 3),
+    "Road to Revolution": (2, 3),
+    "The American Revolution": (3, 3),
+    "The Constitution and Founding": (4, 3),
+    "Early Republic and Jeffersonian Era": (5, 3),
+    "Jacksonian Era and Manifest Destiny": (6, 3),
+    "Slavery, Abolitionism, and Sectional Crisis": (7, 3),
+    "The Civil War": (8, 3),
+    "Reconstruction and the Gilded Age": (8, 6),
+    "AP United States History": (10, 3),
+    "AP U.S. Government and Politics": (11, 3),
+
+    # Engineering & Design
+    "Engineering Design Process": (1, 5),
+    "CAD and 3D Parametric Modeling": (3, 5),
+    "Mechanical and Structural Engineering": (5, 5),
+    "Civil Engineering and Urban Planning": (6, 6),
+    "Electrical Circuits and Ohm's Law": (7, 6),
+    "Prototyping and Makerspace": (8, 6),
+    "Engineering Ethics and Professional Practice": (9, 6),
+
+    # Spanish II
+    "Spanish II: Preterite Tense": (2, 6),
+    "Spanish II: Imperfect Tense": (3, 6),
+    "Spanish II: Direct and Indirect Object Pronouns": (4, 6),
+    "Spanish II: Reflexive Verbs and Daily Routine": (5, 6),
+    "Spanish II: Future and Conditional": (6, 6),
+    "Spanish II: Subjunctive Mood (Intro)": (7, 6),
+    "Spanish II: Reading and Cultural Contexts": (8, 0),
+    "AP Spanish Language and Culture": (10, 6),
+    "AP Spanish Literature and Culture": (11, 6),
+
     # CS
-    "Python Basics": (1, 1), "Loops and Functions": (2, 1), "Lists and Dictionaries": (3, 1),
-    "Debugging": (3, 5), "Algorithms": (5, 1), "SQL Basics": (6, 1),
-    "Object-Oriented Programming": (7, 1), "Advanced Algorithms": (9, 1),
+    "Python Basics": (2, 5),
+    "Loops and Functions": (3, 0),
+    "Lists and Dictionaries": (4, 5),
+    "Debugging and Testing": (5, 0),
+    "Algorithms and Big O": (6, 0),
+    "SQL Basics": (7, 0),
+    "Object-Oriented Programming": (8, 5),
+    "Advanced Algorithms and Data Structures": (10, 0),
+
+    # Financial Literacy (required, front-load)
+    "Banking and Budgeting": (1, 6),
+    "Credit Cards and Debt Management": (2, 0),
+    "Investing and Building Net Worth": (3, 0),
+    "Insurance and Identity Theft": (4, 0),
 }
 
 
 def seed():
     db = SessionLocal()
     try:
-        # Clear existing data (safe re-run)
         existing = db.query(Subject).count()
         if existing > 0:
-            print(f"Database already has {existing} subjects. Skipping seed (delete manually to re-seed).")
+            print(f"Database already has {existing} subjects.")
+            print("To re-seed: dropdb study_tracker && createdb study_tracker && python seed.py")
             return
+
+        total_topics = 0
+        ap_count = 0
 
         for subj_data in SUBJECTS:
             s = Subject(
@@ -157,7 +525,7 @@ def seed():
 
             for t_data in subj_data["topics"]:
                 sched = DUE_SCHEDULE.get(t_data["name"])
-                due = make_due_date(*sched) if sched else None
+                due = make_due(*sched) if sched else None
                 t = Topic(
                     subject_id=s.id,
                     name=t_data["name"],
@@ -170,19 +538,25 @@ def seed():
                 )
                 db.add(t)
                 db.flush()
-                m = Mastery(topic_id=t.id, current_difficulty=1)
-                db.add(m)
+                db.add(Mastery(topic_id=t.id, current_difficulty=1))
+                total_topics += 1
+                if t_data.get("is_ap"):
+                    ap_count += 1
 
         db.commit()
-        print("✓ Seed complete!")
-        print(f"  {len(SUBJECTS)} subjects created")
-        total_topics = sum(len(s["topics"]) for s in SUBJECTS)
-        print(f"  {total_topics} topics created")
-        ap_count = sum(1 for s in SUBJECTS for t in s["topics"] if t.get("is_ap"))
-        print(f"  {ap_count} AP-level topics")
-        print("\nNext steps:")
-        print("  uvicorn app.main:app --reload")
-        print("  → Open http://localhost:8000")
+
+        print("✓ Seed complete — MHS Sophomore Year Schedule")
+        print(f"  {len(SUBJECTS)} subjects")
+        print(f"  {total_topics} topics total ({ap_count} AP-level)")
+        print()
+        print("Subjects seeded:")
+        for s in SUBJECTS:
+            t_count = len(s["topics"])
+            ap = sum(1 for t in s["topics"] if t.get("is_ap"))
+            print(f"  {s['name']:26} {t_count:2} topics  ({ap} AP)")
+        print()
+        print("→  uvicorn app.main:app --reload")
+        print("→  http://localhost:8000")
 
     except Exception as e:
         db.rollback()
