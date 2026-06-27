@@ -969,6 +969,20 @@ async function loadWeekly() {
 // RESOURCES
 // ═══════════════════════════════════════════════════════════════
 const RESOURCES = [
+  // ── Calculus — sequenced by phase ──
+  {icon:'🎨', name:'3Blue1Brown — Essence of Calculus', desc:'WATCH FIRST — beautiful visual intuition for why calculus works (17 videos, free)', url:'https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr', cat:'Calc', seq:1},
+  {icon:'📐', name:'Khan Academy — Pre-Calculus Review', desc:'Phase 0: Functions, trig, logs, exponentials — must master before calculus', url:'https://www.khanacademy.org/math/precalculus', cat:'Calc', seq:2},
+  {icon:'∫', name:'Khan Academy — AP Calculus AB', desc:'Full structured course: all 8 units with exercises, mastery quizzes, unit tests', url:'https://www.khanacademy.org/math/ap-calculus-ab', cat:'Calc', seq:3},
+  {icon:'🎓', name:'Professor Leonard — Calculus 1', desc:'Phase 1-6: College-level full lecture series (~100 hrs) — the most thorough free resource', url:'https://www.youtube.com/@ProfessorLeonard', cat:'Calc', seq:4},
+  {icon:'⚗️', name:'Organic Chemistry Tutor — Calculus', desc:'Phase 2-6: Every topic with worked examples — best for step-by-step problem solving', url:'https://www.youtube.com/@TheOrganicChemistryTutor', cat:'Calc', seq:5},
+  {icon:'📝', name:"Paul's Online Math Notes — Calc I", desc:'Phase 1-7: Textbook-quality notes with practice problems and solutions — free', url:'https://tutorial.math.lamar.edu/Classes/CalcI/CalcI.aspx', cat:'Calc', seq:6},
+  {icon:'📊', name:'Desmos Graphing Calculator', desc:'All phases: Visualize functions, derivatives, slope fields, Riemann sums — free', url:'https://www.desmos.com/calculator', cat:'Calc', seq:7},
+  {icon:'⚡', name:'blackpenredpen', desc:'Phase 3-6: Advanced problem solving, interesting techniques, speed practice', url:'https://www.youtube.com/@blackpenredpen', cat:'Calc', seq:8},
+  {icon:'🏆', name:'Albert.io — AP Calculus AB', desc:'Phase 7: AP-style multiple choice and FRQ practice with explanations (paid)', url:'https://www.albert.io/ap-calculus-ab', cat:'Calc', seq:9},
+  {icon:'📋', name:'CollegeBoard — AP Calc Past FRQs', desc:'Phase 7: Free official free-response questions with scoring guides back to 1998', url:'https://apcentral.collegeboard.org/courses/ap-calculus-ab/exam/past-exam-questions', cat:'Calc', seq:10},
+  {icon:'🌐', name:'Calc Medic — Free Lesson Plans', desc:'Phase 1-7: Free daily lessons and practice sets organized by AP unit', url:'https://www.calcmedic.com', cat:'Calc', seq:11},
+  {icon:'🌐', name:'CollegeBoard AP Classroom', desc:'Phase 7: Official progress checks, AP Daily videos, scoring guidelines', url:'https://apclassroom.collegeboard.org', cat:'AP', seq:12},
+  // ── Other subjects ──
   {icon:'🔢', name:'Khan Academy Algebra 2', desc:'Free video lessons and practice — polynomials, quadratics, complex numbers', url:'https://www.khanacademy.org/math/algebra2', cat:'Math'},
   {icon:'⚗️', name:'Khan Academy Chemistry', desc:'Atoms, periodic table, chemical reactions, stoichiometry, thermodynamics', url:'https://www.khanacademy.org/science/chemistry', cat:'Science'},
   {icon:'📐', name:'OpenStax Algebra and Trig 2e', desc:'Free college-level textbook with exercises — PDF and online', url:'https://openstax.org/details/books/algebra-and-trigonometry-2e', cat:'Math'},
@@ -980,23 +994,23 @@ const RESOURCES = [
   {icon:'📊', name:'Khan Academy Statistics', desc:'Probability, distributions, hypothesis testing, AP Stats prep', url:'https://www.khanacademy.org/math/statistics-probability', cat:'Math'},
   {icon:'🔬', name:'Khan Academy Biology', desc:'Cell biology, genetics, evolution, ecology, molecular biology', url:'https://www.khanacademy.org/science/ap-biology', cat:'Science'},
   {icon:'⚡', name:'Khan Academy AP Physics', desc:'Mechanics, E&M, waves, modern physics — full AP Physics 1 & 2 prep', url:'https://www.khanacademy.org/science/ap-physics-1', cat:'Science'},
-  {icon:'∫', name:'Khan Academy AP Calculus', desc:'Limits, derivatives, integrals, series — AP Calc AB and BC prep', url:'https://www.khanacademy.org/math/ap-calculus-bc', cat:'Math'},
   {icon:'📝', name:'Quizlet', desc:'Flashcards and study sets for any topic — great for vocabulary and formulas', url:'https://quizlet.com', cat:'All'},
-  {icon:'🌐', name:'CollegeBoard AP Classroom', desc:'Official AP practice questions, FRQs, and scoring guidelines', url:'https://myap.collegeboard.org', cat:'AP'},
 ];
 
 function renderResources() {
-  const cats = ['All','Math','Science','English','CS','AP'];
-  let activeCat = 'All';
+  const cats = ['All','Calc','Math','Science','English','CS','AP'];
+  let activeCat = 'Calc';
 
   function render(cat) {
     activeCat = cat;
-    const list = RESOURCES.filter(r => cat === 'All' || r.cat === cat);
-    document.getElementById('resources-list').innerHTML = list.map(r => `
+    let list = RESOURCES.filter(r => cat === 'All' || r.cat === cat);
+    // Sort Calc resources by sequence number
+    if (cat === 'Calc') list = list.slice().sort((a,b) => (a.seq||99) - (b.seq||99));
+    document.getElementById('resources-list').innerHTML = list.map((r,i) => `
       <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="resource-item" style="text-decoration:none;color:inherit">
         <div class="resource-icon" style="background:var(--surface2)">${r.icon}</div>
         <div class="resource-info">
-          <div class="r-name">${r.name}</div>
+          <div class="r-name">${cat==='Calc'&&r.seq ? `<span style="color:var(--muted);font-size:0.78rem;margin-right:6px">Phase ${r.seq<=2?'0':r.seq<=2?'1':r.seq<=11?Math.ceil((r.seq-2)/1.5):'Exam'}</span>` : ''}${r.name}</div>
           <div class="r-desc">${r.desc}</div>
         </div>
         <div style="color:var(--muted);font-size:1.1rem">↗</div>
@@ -1004,9 +1018,10 @@ function renderResources() {
   }
 
   document.getElementById('page-resources').innerHTML = `
-    <div class="section-title" style="margin-bottom:16px">📖 Study Resources</div>
+    <div class="section-title" style="margin-bottom:4px">📖 Study Resources</div>
+    <div style="font-size:0.82rem;color:var(--muted);margin-bottom:16px">Calculus resources are sequenced — start from the top and work down.</div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px" id="res-cats">
-      ${cats.map(c => `<button class="btn btn-ghost btn-sm ${c==='All'?'btn-primary':''}" onclick="filterRes('${c}',this)">${c}</button>`).join('')}
+      ${cats.map(c => `<button class="btn btn-ghost btn-sm ${c==='Calc'?'btn-primary':''}" onclick="filterRes('${c}',this)">${c==='Calc'?'📐 Calculus':c}</button>`).join('')}
     </div>
     <div class="grid-2" id="resources-list"></div>
   `;
@@ -1015,7 +1030,7 @@ function renderResources() {
     el.classList.add('btn-primary'); el.classList.remove('btn-ghost');
     render(cat);
   };
-  render('All');
+  render('Calc');
 }
 
 // ═══════════════════════════════════════════════════════════════
