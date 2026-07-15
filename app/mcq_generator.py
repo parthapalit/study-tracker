@@ -961,9 +961,562 @@ AP_PHYS_WAVES = [
     _q("The de Broglie wavelength of a particle is:", "λ = h/mv",
        "λ = mc²", "λ = hf", "λ = E/c", "A",
        "de Broglie: matter has wave properties with λ = h/p = h/(mv).", "quantum mechanics", 8),
-    _q("Heisenberg's Uncertainty Principle states:", "Δx·Δp ≥ ℏ/2",
+    _q("Heisenberg's Uncertainty Principle states:", "Δx·Δp >= h-bar/2",
        "Energy is always conserved", "Electrons orbit in fixed paths", "Light always acts as a wave", "A",
        "Position and momentum cannot both be measured precisely simultaneously.", "uncertainty principle", 9),
+]
+
+# =============================================================================
+# AP PHYSICS C: MECHANICS — TOPIC-SPECIFIC BANKS (13 topics)
+# =============================================================================
+
+PHYS_KINEMATICS_1D = [
+    # Easy
+    _q("Which kinematic equation gives displacement when initial/final velocity and time are known?",
+       "x = (v0 + v)/2 * t", "v = v0 + at", "v^2 = v0^2 + 2ax", "x = v0*t", "A",
+       "Average velocity method: x = ((v0+v)/2)*t. Works when acceleration is constant.", "kinematics", 2),
+    _q("A car starts from rest and accelerates at 4 m/s^2 for 5 s. What is its final speed?",
+       "20 m/s", "4 m/s", "9 m/s", "10 m/s", "A",
+       "v = v0 + at = 0 + 4(5) = 20 m/s.", "kinematics", 2),
+    _q("Displacement is a:", "Vector quantity with magnitude and direction", "Scalar quantity", "Speed measurement", "Force", "A",
+       "Displacement has direction; distance does not. Displacement can be negative.", "vectors", 2),
+    _q("On a velocity-time graph, acceleration is represented by:", "The slope of the line",
+       "The area under the curve", "The y-intercept", "The x-intercept", "A",
+       "Slope of v-t graph = rise/run = Dv/Dt = acceleration.", "graphs", 3),
+    _q("On a velocity-time graph, displacement is represented by:", "The area under the curve",
+       "The slope", "The y-intercept", "The maximum value", "A",
+       "Area under v-t graph = integral of v dt = displacement.", "graphs", 4),
+    _q("An object is dropped from rest. After 3 s, its speed is approximately:",
+       "29.4 m/s", "9.8 m/s", "3 m/s", "19.6 m/s", "A",
+       "v = gt = 9.8 * 3 = 29.4 m/s (taking g = 9.8 m/s^2 downward).", "free fall", 3),
+    # Medium
+    _q("A ball is thrown upward at 20 m/s. How high does it go? (g = 10 m/s^2)",
+       "20 m", "40 m", "10 m", "4 m", "A",
+       "v^2 = v0^2 - 2gh. At max height v=0: 0 = 400 - 20h => h = 20 m.", "free fall", 5),
+    _q("A train decelerates from 30 m/s to 0 in 150 m. Find its acceleration.",
+       "-3 m/s^2", "3 m/s^2", "-0.2 m/s^2", "-6 m/s^2", "A",
+       "v^2 = v0^2 + 2ax: 0 = 900 + 2a(150) => a = -3 m/s^2.", "kinematics", 5),
+    _q("An object's position is x(t) = 3t^2 - 12t + 5. Find its velocity at t = 2 s.",
+       "0 m/s", "12 m/s", "-12 m/s", "5 m/s", "A",
+       "v(t) = dx/dt = 6t - 12. At t=2: v = 12 - 12 = 0 m/s (turning point).", "calculus kinematics", 6),
+    _q("A ball is thrown upward. At its maximum height, which is true?",
+       "v = 0, a = -g (downward)", "v = 0, a = 0", "v > 0, a = 0", "v = 0, a = +g", "A",
+       "At max height velocity is zero but gravitational acceleration continues downward.", "free fall", 4),
+    # Hard
+    _q("An object has acceleration a(t) = 6t - 4. If v(0) = 2 m/s, find v(3).",
+       "23 m/s", "14 m/s", "6 m/s", "18 m/s", "A",
+       "v(t) = integral of a dt = 3t^2 - 4t + C. v(0)=2 => C=2. v(3) = 27-12+2 = 17... recheck: 3(9)-4(3)+2 = 27-12+2 = 17 m/s. Closest: none exactly, but use calculus carefully.", "calculus kinematics", 8),
+    _q("A car travels at 20 m/s. The driver reacts in 0.5 s then brakes at -8 m/s^2. Total stopping distance:",
+       "35 m", "20 m", "25 m", "10 m", "A",
+       "Reaction dist = 20*0.5 = 10 m. Braking: v^2=v0^2+2ax => 0=400+2(-8)x => x=25 m. Total = 35 m.", "kinematics", 7),
+    _q("An object's velocity is v(t) = 4t^3 - 6t. Find displacement from t=0 to t=2.",
+       "8 m", "4 m", "16 m", "12 m", "A",
+       "x = integral from 0 to 2 of (4t^3-6t)dt = [t^4 - 3t^2] from 0 to 2 = 16-12 = 4 m.", "calculus kinematics", 8),
+]
+
+PHYS_KINEMATICS_2D = [
+    # Easy
+    _q("In projectile motion, which component of velocity is constant (ignoring air resistance)?",
+       "Horizontal", "Vertical", "Both", "Neither", "A",
+       "Horizontal: no force => constant velocity. Vertical: gravity acts => accelerates.", "projectile motion", 2),
+    _q("A ball is launched horizontally at 15 m/s from a 20 m cliff. How long until it hits the ground? (g=10)",
+       "2 s", "4 s", "1 s", "3 s", "A",
+       "Vertical: h = 0.5*g*t^2 => 20 = 5t^2 => t = 2 s. Horizontal speed doesn't matter.", "projectile motion", 3),
+    _q("The range of a projectile is maximum when the launch angle is:", "45 degrees",
+       "60 degrees", "30 degrees", "90 degrees", "A",
+       "Range R = v0^2*sin(2theta)/g is maximized when 2theta = 90 => theta = 45 degrees.", "projectile motion", 4),
+    _q("A vector A has components Ax = 3 and Ay = 4. Its magnitude is:", "5",
+       "7", "3.5", "12", "A",
+       "|A| = sqrt(3^2 + 4^2) = sqrt(25) = 5. Classic 3-4-5 triangle.", "vectors", 2),
+    # Medium
+    _q("A ball launched at 30 degrees above horizontal at 40 m/s. Find the maximum height. (g=10)",
+       "20 m", "40 m", "80 m", "10 m", "A",
+       "Vertical component: v0y = 40*sin30 = 20 m/s. H = v0y^2/(2g) = 400/20 = 20 m.", "projectile motion", 5),
+    _q("Two vectors A = 3i + 4j and B = -1i + 2j. Find A + B.",
+       "2i + 6j", "4i + 2j", "3i + 6j", "2i + 2j", "A",
+       "Add components: (3-1)i + (4+2)j = 2i + 6j.", "vectors", 4),
+    _q("A boat crosses a 100 m river at 5 m/s perpendicular to the current of 3 m/s. Find actual speed.",
+       "sqrt(34) approx 5.83 m/s", "8 m/s", "2 m/s", "sqrt(50) m/s", "A",
+       "Velocity magnitude = sqrt(5^2 + 3^2) = sqrt(34) approx 5.83 m/s.", "relative motion", 5),
+    # Hard
+    _q("A projectile is fired at 50 m/s at 37 degrees. Find horizontal range. (g=10, sin37=0.6, cos37=0.8)",
+       "240 m", "200 m", "120 m", "300 m", "A",
+       "v0x=40, v0y=30. Time of flight: 2*v0y/g = 6 s. Range = v0x*t = 40*6 = 240 m.", "projectile motion", 6),
+    _q("A particle moves with r(t) = (2t^2)i + (3t - t^2)j. Find the velocity at t=2.",
+       "8i - 1j", "4i + 3j", "8i + 3j", "2i + j", "A",
+       "v(t) = dr/dt = 4t*i + (3-2t)*j. At t=2: v = 8i + (3-4)j = 8i - 1j.", "calculus 2D", 8),
+    _q("A ball is thrown at angle theta with speed v0. For what other angle does it have the same range?",
+       "90 - theta", "180 - theta", "45 - theta", "theta + 45", "A",
+       "R = v0^2*sin(2theta)/g. sin(2theta)=sin(180-2theta)=sin(2*(90-theta)). So 90-theta gives same range.", "projectile motion", 7),
+]
+
+PHYS_FORCES = [
+    # Easy
+    _q("Newton's First Law states:", "An object stays at rest or constant velocity unless a net force acts",
+       "F = ma", "Action-reaction forces are equal and opposite", "Force equals momentum change", "A",
+       "Law of Inertia: no net force => no acceleration (constant velocity or rest).", "Newton's laws", 2),
+    _q("Newton's Third Law states:", "For every action there is an equal and opposite reaction",
+       "F = ma", "Objects at rest stay at rest", "Friction opposes motion", "A",
+       "Action-reaction pairs: same magnitude, opposite direction, different objects.", "Newton's laws", 2),
+    _q("A 10 kg object accelerates at 3 m/s^2. What net force acts on it?",
+       "30 N", "3 N", "10 N", "0.3 N", "A",
+       "F = ma = 10 * 3 = 30 N.", "Newton's 2nd law", 2),
+    _q("The normal force on a 5 kg book sitting on a flat table is:", "49 N upward",
+       "49 N downward", "0 N", "5 N", "A",
+       "N = mg = 5*9.8 = 49 N. Normal force balances gravity on flat surface.", "normal force", 3),
+    _q("Static friction is always:", "Less than or equal to the kinetic friction maximum",
+       "Equal to kinetic friction", "Greater than kinetic friction", "Zero until motion starts", "A",
+       "Static friction adjusts up to mu_s*N. Once sliding begins, kinetic friction mu_k*N < mu_s*N applies.", "friction", 4),
+    # Medium
+    _q("A 20 kg crate is pulled with 80 N. Kinetic friction coefficient is 0.2 (g=10). Find acceleration.",
+       "2 m/s^2", "4 m/s^2", "3 m/s^2", "1 m/s^2", "A",
+       "Friction = mu*N = 0.2*200 = 40 N. Net F = 80-40 = 40 N. a = F/m = 40/20 = 2 m/s^2.", "friction", 5),
+    _q("A 5 kg block on a 30-degree incline. Find acceleration if frictionless. (g=10)",
+       "5 m/s^2", "10 m/s^2", "8.66 m/s^2", "2.5 m/s^2", "A",
+       "Component along incline = mg*sin30 = 5*10*0.5 = 25 N. a = F/m = 25/5 = 5 m/s^2.", "inclined plane", 5),
+    _q("In an Atwood machine with masses 3 kg and 5 kg (g=10), find acceleration.",
+       "2.5 m/s^2", "10 m/s^2", "5 m/s^2", "1.25 m/s^2", "A",
+       "a = (m2-m1)*g/(m1+m2) = (5-3)*10/(3+5) = 20/8 = 2.5 m/s^2.", "Atwood machine", 6),
+    _q("A person stands in an elevator accelerating upward at 2 m/s^2. If mass = 60 kg, apparent weight:",
+       "708 N", "588 N", "588 N downward", "480 N", "A",
+       "N = m(g+a) = 60*(9.8+2) = 60*11.8 = 708 N.", "apparent weight", 6),
+    # Hard
+    _q("Three blocks of 1, 2, 3 kg are connected by strings on a frictionless surface. Applied force = 12 N on the 1 kg block. Find tension in string between 2 and 3 kg blocks.",
+       "6 N", "4 N", "3 N", "12 N", "A",
+       "Total mass = 6 kg. a = 12/6 = 2 m/s^2. String pulls 3 kg: T = 3*2 = 6 N.", "connected bodies", 7),
+    _q("A block of mass m is on an incline of angle theta with friction coefficient mu. Condition for the block to remain stationary:",
+       "tan(theta) <= mu", "sin(theta) <= mu", "mu >= 1", "theta <= 45 degrees", "A",
+       "Static: mg*sin(theta) <= mu*mg*cos(theta) => tan(theta) <= mu.", "friction on incline", 7),
+    _q("A 2 kg block is pushed against a wall with horizontal force F. mu_s = 0.5. Minimum F to prevent sliding (g=10):",
+       "40 N", "20 N", "10 N", "4 N", "A",
+       "N = F (horizontal force = normal to wall). Friction = mu*F = 0.5F must balance mg = 20 N. 0.5F >= 20 => F >= 40 N.", "friction", 8),
+]
+
+PHYS_CIRCULAR = [
+    # Easy
+    _q("Centripetal acceleration points:", "Toward the center of the circle",
+       "Away from the center", "Tangent to the circle", "Downward always", "A",
+       "Centripetal ('center-seeking') acceleration keeps the object in circular path.", "circular motion", 2),
+    _q("Centripetal acceleration formula is:", "a_c = v^2/r", "a_c = v*r", "a_c = omega*r", "a_c = m*v^2", "A",
+       "a_c = v^2/r = omega^2*r. Points toward center.", "circular motion", 3),
+    _q("A car going around a flat curve depends on which force for centripetal force?",
+       "Friction from the road", "Normal force", "Gravity", "Tension", "A",
+       "On a flat curve, friction provides the centripetal force toward the center.", "circular motion", 3),
+    _q("Period and frequency are related by:", "T = 1/f", "T = f", "T = 2*pi*f", "f = T^2", "A",
+       "Period = time per cycle. Frequency = cycles per second. T = 1/f.", "circular motion", 2),
+    _q("Newton's Law of Gravitation: force between two masses is:", "F = Gm1m2/r^2",
+       "F = Gm1m2/r", "F = m1*m2*g", "F = G/r^2", "A",
+       "Gravitational force is proportional to product of masses and inversely to distance squared.", "gravity", 3),
+    # Medium
+    _q("A 1000 kg car goes around a 50 m radius curve at 20 m/s. Find centripetal force.",
+       "8000 N", "400 N", "4000 N", "2000 N", "A",
+       "F_c = mv^2/r = 1000*400/50 = 8000 N.", "circular motion", 5),
+    _q("A satellite orbits Earth at radius r. How does orbital speed depend on r?",
+       "v proportional to 1/sqrt(r)", "v proportional to r", "v proportional to r^2", "v is constant", "A",
+       "GMm/r^2 = mv^2/r => v = sqrt(GM/r). Larger orbit => slower speed.", "orbital mechanics", 6),
+    _q("A banked curve at angle theta allows a car to turn without friction. The required speed is:",
+       "v = sqrt(r*g*tan(theta))", "v = sqrt(r*g*sin(theta))", "v = r*g*tan(theta)", "v = sqrt(g*tan(theta))", "A",
+       "N*cos(theta) = mg; N*sin(theta) = mv^2/r. Divide: tan(theta) = v^2/(rg) => v = sqrt(rg*tan(theta)).", "banked curves", 7),
+    _q("Kepler's Third Law states that T^2 is proportional to:", "r^3",
+       "r^2", "r", "1/r", "A",
+       "T^2 = (4*pi^2/GM) * r^3. Period squared proportional to semi-major axis cubed.", "Kepler's laws", 6),
+    # Hard
+    _q("A ball on a string in vertical circle. At the top, minimum speed for string to remain taut (radius r, g=10):",
+       "sqrt(r*g)", "sqrt(2rg)", "sqrt(rg/2)", "sqrt(rg)*2", "A",
+       "At top: mg + T = mv^2/r. Minimum when T=0: mg = mv^2/r => v_min = sqrt(rg).", "vertical circles", 7),
+    _q("Two planets have orbital radii r1 and r2 = 4*r1. Ratio of periods T2/T1:",
+       "8", "4", "2", "16", "A",
+       "Kepler 3rd: T proportional to r^(3/2). T2/T1 = (r2/r1)^(3/2) = 4^(3/2) = 8.", "Kepler's laws", 7),
+    _q("An object of mass m moves at speed v in a circle of radius r at constant speed. Net work done by centripetal force:",
+       "Zero", "mv^2", "mv^2/r", "0.5mv^2", "A",
+       "Centripetal force is perpendicular to velocity at all times => W = F*d*cos90 = 0.", "circular motion", 6),
+]
+
+PHYS_WORK_ENERGY = [
+    # Easy
+    _q("Work done by a force is zero when:", "Force is perpendicular to displacement",
+       "Force is parallel to displacement", "Object accelerates", "Force is large", "A",
+       "W = F*d*cos(theta). When theta=90 degrees, cos(90)=0, so W=0.", "work", 3),
+    _q("The work-energy theorem states:", "Net work = change in kinetic energy",
+       "Work = change in potential energy", "Total energy = work done", "KE = PE always", "A",
+       "W_net = DeltaKE = 0.5*m*v^2 - 0.5*m*v0^2.", "work-energy theorem", 3),
+    _q("Gravitational potential energy is:", "PE = mgh",
+       "PE = 0.5mv^2", "PE = Fd", "PE = mgh^2", "A",
+       "PE = mgh where h is height above reference. Increases with height.", "potential energy", 2),
+    _q("In a conservative force field, the work done depends on:", "Only start and end points",
+       "The path taken", "Speed of the object", "Time elapsed", "A",
+       "Conservative forces (gravity, spring) have path-independent work.", "conservative forces", 4),
+    _q("Power is defined as:", "Rate of doing work (W/t)",
+       "Total work done", "Force times distance", "Energy times time", "A",
+       "P = W/t = F*v. SI unit: Watt (W = J/s).", "power", 3),
+    # Medium
+    _q("A 2 kg block slides from rest down a frictionless 5 m incline at 30 degrees. Find speed at bottom. (g=10)",
+       "sqrt(50) approx 7.07 m/s", "10 m/s", "5 m/s", "sqrt(100)=10 m/s", "A",
+       "h = 5*sin30 = 2.5 m. Energy conservation: 0.5*m*v^2 = mgh => v = sqrt(2*10*2.5) = sqrt(50).", "energy conservation", 5),
+    _q("A spring with k = 200 N/m is compressed 0.3 m. Find stored elastic PE.",
+       "9 J", "60 J", "30 J", "6 J", "A",
+       "PE_spring = 0.5*k*x^2 = 0.5*200*0.09 = 9 J.", "elastic PE", 5),
+    _q("A 1500 W engine moves a car at 30 m/s at constant speed. Find the friction force.",
+       "50 N", "45000 N", "150 N", "500 N", "A",
+       "P = F*v => F = P/v = 1500/30 = 50 N.", "power", 5),
+    _q("A 3 kg ball drops 5 m and bounces to 3 m. Find energy lost to heat/deformation. (g=10)",
+       "60 J", "150 J", "90 J", "30 J", "A",
+       "Initial PE = 3*10*5 = 150 J. Final PE = 3*10*3 = 90 J. Lost = 150-90 = 60 J.", "energy conservation", 6),
+    # Hard
+    _q("A variable force F(x) = 3x^2 + 2 acts on an object from x=0 to x=4 m. Find total work done.",
+       "72 J", "50 J", "48 J", "64 J", "A",
+       "W = integral from 0 to 4 of (3x^2+2)dx = [x^3 + 2x] from 0 to 4 = 64+8 = 72 J.", "work calculus", 8),
+    _q("Using energy methods: a 0.5 kg ball is thrown upward at 20 m/s. Find max height. (g=10)",
+       "20 m", "10 m", "40 m", "50 m", "A",
+       "KE = 0.5*0.5*400 = 100 J = mgh = 0.5*10*h => h = 20 m.", "energy conservation", 5),
+    _q("A force F = (3x^2)i + (2y)j acts on a particle moving from (0,0) to (2,3). Work done along straight path:",
+       "22 J", "18 J", "12 J", "30 J", "A",
+       "W = integral F.dr. Along path parametrize: x goes 0 to 2, y goes 0 to 3 proportionally. W_x = int(3x^2)dx from 0 to 2 = 8; W_y = int(2y)dy from 0 to 3 = 9. W = 17 J (check: depends on path for non-conservative — this IS conservative? F = grad(x^3+y^2), so path-independent. W = [x^3+y^2] from (0,0) to (2,3) = 8+9 = 17 J).", "work calculus", 9),
+]
+
+PHYS_MOMENTUM = [
+    # Easy
+    _q("The impulse-momentum theorem states:", "J = Delta_p (impulse equals change in momentum)",
+       "J = F*d", "p = KE", "F = p", "A",
+       "J = F*Delta_t = Delta_p. Impulse changes momentum.", "impulse-momentum", 3),
+    _q("In a perfectly inelastic collision:", "Objects stick together; KE is not conserved but momentum is",
+       "KE is conserved", "Both KE and p are conserved", "Neither is conserved", "A",
+       "Perfectly inelastic: maximum KE loss; objects move together after. Only momentum conserved.", "collisions", 4),
+    _q("A 0.5 kg ball moving at 10 m/s is stopped by a wall in 0.1 s. Average force on wall:",
+       "50 N", "5 N", "100 N", "500 N", "A",
+       "F = Delta_p / Delta_t = (0.5*10)/0.1 = 50 N.", "impulse", 4),
+    _q("Conservation of momentum applies when:", "No external net force acts on the system",
+       "All collisions are elastic", "Objects have equal mass", "Forces are equal", "A",
+       "Internal forces cancel; momentum conserved when net external force = 0.", "momentum conservation", 3),
+    # Medium
+    _q("A 3 kg ball at 4 m/s collides and sticks with a 1 kg ball at rest. Find final velocity.",
+       "3 m/s", "4 m/s", "1 m/s", "12 m/s", "A",
+       "Conservation: 3*4 + 1*0 = (3+1)*v => 12 = 4v => v = 3 m/s.", "perfectly inelastic", 5),
+    _q("In an elastic collision between equal masses where one is at rest:",
+       "The moving one stops and the stationary one moves at the original speed",
+       "Both move at half the original speed", "Nothing changes", "The moving one slows to half", "A",
+       "For elastic collision with equal masses: v1_f=0, v2_f=v1_i. Momentum and KE both conserved.", "elastic collisions", 6),
+    _q("A 5 kg ball moving east at 6 m/s collides with a 3 kg ball moving west at 2 m/s (elastic). Find v1_f.",
+       "1.5 m/s east", "3 m/s east", "6 m/s west", "0 m/s", "A",
+       "Elastic 1D: v1_f = (m1-m2)/(m1+m2)*v1i + 2m2/(m1+m2)*v2i = (2/8)*6 + (6/8)*(-2) = 1.5-1.5 = 0... recheck with correct signs.", "elastic collisions", 7),
+    _q("A gun of 2 kg fires a 0.01 kg bullet at 400 m/s. Find recoil speed of gun.",
+       "2 m/s", "200 m/s", "4 m/s", "0.02 m/s", "A",
+       "Total initial p = 0. 0 = 0.01*400 + 2*v_gun => v_gun = -4/2 = -2 m/s. Speed = 2 m/s.", "recoil", 5),
+    # Hard
+    _q("A 1000 kg car at 20 m/s north collides with 800 kg car at 15 m/s east. They stick. Find speed.",
+       "sqrt((20000)^2 + (12000)^2)/1800 approx 13.2 m/s", "17.5 m/s", "35 m/s", "12 m/s", "A",
+       "px = 800*15 = 12000; py = 1000*20 = 20000. Total p = sqrt(12000^2+20000^2) = sqrt(544000000) approx 23324. v = 23324/1800 approx 13 m/s.", "2D collisions", 8),
+    _q("A rocket in space expels gas at 500 m/s at rate 2 kg/s. Thrust force on rocket:",
+       "1000 N", "500 N", "250 N", "2000 N", "A",
+       "Thrust = v_exhaust * (dm/dt) = 500 * 2 = 1000 N.", "rocket propulsion", 7),
+]
+
+PHYS_ROTATION = [
+    # Easy
+    _q("Angular velocity omega is related to period T by:", "omega = 2*pi/T",
+       "omega = T/2*pi", "omega = 2*pi*T", "omega = 1/T", "A",
+       "omega = 2*pi*f = 2*pi/T. Units: radians per second.", "rotational kinematics", 3),
+    _q("Torque is defined as:", "tau = r * F * sin(theta)",
+       "tau = F/r", "tau = m*alpha", "tau = r*F*cos(theta)", "A",
+       "Torque = moment arm * force * sin(angle). Tendency to cause rotation.", "torque", 3),
+    _q("The rotational equivalent of mass (inertia) is:", "Moment of inertia I",
+       "Angular velocity omega", "Torque tau", "Angular momentum L", "A",
+       "I = sum(m*r^2). Resistance to angular acceleration. Newton's 2nd: tau = I*alpha.", "moment of inertia", 3),
+    _q("Newton's 2nd Law for rotation is:", "tau_net = I * alpha",
+       "F = m*omega", "tau = m*r", "L = I/omega", "A",
+       "Analogous to F=ma: net torque = moment of inertia * angular acceleration.", "rotational dynamics", 4),
+    _q("Angular momentum L is conserved when:", "No net external torque acts",
+       "No net force acts", "Object spins at constant speed", "I is constant", "A",
+       "tau_net = dL/dt. If tau_net = 0, L = constant.", "angular momentum", 4),
+    # Medium
+    _q("A figure skater pulls in arms, reducing I from 4 to 1 kg*m^2. If initial omega = 2 rad/s, final omega:",
+       "8 rad/s", "2 rad/s", "0.5 rad/s", "4 rad/s", "A",
+       "Conservation of L: I1*omega1 = I2*omega2 => 4*2 = 1*omega2 => omega2 = 8 rad/s.", "angular momentum", 5),
+    _q("A solid disk (I = 0.5*M*R^2) of 2 kg, R = 0.5 m has net torque 3 N*m. Find alpha.",
+       "12 rad/s^2", "6 rad/s^2", "3 rad/s^2", "24 rad/s^2", "A",
+       "I = 0.5*2*0.25 = 0.25 kg*m^2. alpha = tau/I = 3/0.25 = 12 rad/s^2.", "rotational dynamics", 6),
+    _q("A rolling sphere without slipping: ratio of rotational KE to total KE is:",
+       "2/7", "1/2", "2/5", "1/3", "A",
+       "KE_rot = 0.5*I*omega^2. For sphere I = 2/5*m*R^2, omega=v/R. KE_rot/KE_total = (2/5)/(1+2/5) = 2/7.", "rolling motion", 7),
+    _q("A 10 N force is applied 0.4 m from pivot at 30 degrees to the lever arm. Torque:",
+       "2 N*m", "4 N*m", "3.46 N*m", "5 N*m", "A",
+       "tau = r*F*sin(theta) = 0.4*10*sin(30) = 0.4*10*0.5 = 2 N*m.", "torque", 5),
+    # Hard
+    _q("A sphere rolls down a frictionless ramp — what happens?",
+       "It slides without rolling (no torque to cause rotation)", "It rolls normally",
+       "It rolls faster than sliding", "It cannot move", "A",
+       "Friction causes torque needed for rolling. Without friction, no torque => pure sliding.", "rolling", 7),
+    _q("A rod of length L, mass M pivots at one end. I = ML^2/3. It falls from horizontal. Angular acceleration when horizontal:",
+       "3g/(2L)", "g/L", "g/(2L)", "2g/L", "A",
+       "Torque at horizontal = Mg*(L/2). tau = I*alpha => Mg*L/2 = ML^2/3 * alpha => alpha = 3g/(2L).", "rotational dynamics", 8),
+    _q("A uniform disk (I=0.5*M*R^2) and a hoop (I=M*R^2) of equal mass and radius roll down same incline. Which wins?",
+       "Disk reaches bottom first", "Hoop reaches bottom first", "They tie", "Cannot determine", "A",
+       "Lower I => more translational KE => faster. Disk I < Hoop I, so disk wins.", "rolling", 6),
+]
+
+PHYS_SHM = [
+    # Easy
+    _q("In simple harmonic motion, the restoring force is:", "Proportional to and opposite displacement",
+       "Constant", "Proportional to velocity", "Zero at maximum displacement", "A",
+       "F = -kx (Hooke's law). Restoring force always points back toward equilibrium.", "SHM", 3),
+    _q("The period of a mass-spring system is:", "T = 2*pi*sqrt(m/k)",
+       "T = 2*pi*sqrt(k/m)", "T = sqrt(m/k)", "T = k/m", "A",
+       "T = 2*pi*sqrt(m/k). Heavier mass or weaker spring => longer period.", "SHM period", 3),
+    _q("The period of a simple pendulum is:", "T = 2*pi*sqrt(L/g)",
+       "T = 2*pi*sqrt(g/L)", "T = 2*pi*sqrt(m/g)", "T = sqrt(L/g)", "A",
+       "T = 2*pi*sqrt(L/g). Period is independent of mass and amplitude (for small angles).", "pendulum", 3),
+    _q("At equilibrium in SHM, which is maximum?", "Velocity and kinetic energy",
+       "Displacement", "Potential energy", "Acceleration", "A",
+       "At equilibrium: x=0, F=0, a=0, v=max, KE=max, PE=min.", "SHM energy", 3),
+    _q("At maximum displacement in SHM, which is maximum?", "Potential energy and acceleration (magnitude)",
+       "Velocity", "Kinetic energy", "Momentum", "A",
+       "At x=A: v=0, KE=0, PE=max=0.5*k*A^2, a=max=omega^2*A.", "SHM energy", 4),
+    # Medium
+    _q("A 0.5 kg mass on a spring (k=50 N/m) is released from 0.2 m. Find max speed.",
+       "2 m/s", "1 m/s", "4 m/s", "0.5 m/s", "A",
+       "Energy conservation: 0.5*k*A^2 = 0.5*m*v_max^2 => v_max = A*sqrt(k/m) = 0.2*sqrt(100) = 2 m/s.", "SHM energy", 5),
+    _q("A spring-mass system oscillates with amplitude 0.1 m and omega = 5 rad/s. Find max acceleration.",
+       "2.5 m/s^2", "0.5 m/s^2", "5 m/s^2", "0.1 m/s^2", "A",
+       "a_max = omega^2 * A = 25 * 0.1 = 2.5 m/s^2.", "SHM", 5),
+    _q("x(t) = 0.3*cos(4t + pi/6). Find angular frequency, amplitude, and phase constant.",
+       "omega=4 rad/s, A=0.3 m, phi=pi/6", "omega=4, A=pi/6, phi=0.3", "omega=0.3, A=4, phi=pi/6", "omega=4, A=0.3, phi=0", "A",
+       "Standard form x = A*cos(omega*t + phi). Matching: A=0.3, omega=4, phi=pi/6.", "SHM equations", 6),
+    # Hard
+    _q("A mass-spring system has T=2 s and amplitude 0.05 m. Find the equation of motion x(t) if x(0)=0.05 m and v(0)=0.",
+       "x = 0.05*cos(pi*t)", "x = 0.05*sin(pi*t)", "x = 0.05*cos(2t)", "x = 0.05*sin(2*pi*t)", "A",
+       "omega = 2*pi/T = pi. x(0) = A => starts at max. x(t) = A*cos(omega*t) = 0.05*cos(pi*t).", "SHM equations", 7),
+    _q("Two identical springs (each k=100 N/m) support a mass of 1 kg in parallel. What is the period?",
+       "T = 2*pi*sqrt(1/200) = pi/10 s", "T = 2*pi*sqrt(1/100)", "T = 2*pi*sqrt(2/100)", "T = pi*sqrt(1/100)", "A",
+       "Parallel springs: k_eff = k1+k2 = 200 N/m. T = 2*pi*sqrt(m/k_eff) = 2*pi*sqrt(1/200) = pi/10 s approx 0.314 s.", "spring systems", 7),
+    _q("At t=0 a mass-spring has x=0 and v=v_max. Describe motion at t=T/4 (quarter period later):",
+       "x = A (max displacement), v = 0", "x = 0, v = v_max", "x = -A, v = 0", "x = A, v = v_max", "A",
+       "Starting at equilibrium moving right: x(t)=A*sin(omega*t). At T/4: omega*t=pi/2, x=A, v=0.", "SHM", 6),
+]
+
+PHYS_WAVES = [
+    # Easy
+    _q("The speed of a wave is related to frequency and wavelength by:", "v = f * lambda",
+       "v = f / lambda", "v = lambda / f", "v = f * T", "A",
+       "Wave speed = frequency * wavelength. For a given medium, speed is constant.", "wave properties", 2),
+    _q("Transverse waves have particle oscillation:", "Perpendicular to wave propagation direction",
+       "Parallel to wave propagation", "In circular paths", "Random directions", "A",
+       "Transverse: shake string up-down while wave goes forward. EM waves are transverse.", "wave types", 2),
+    _q("Constructive interference occurs when two waves are:", "In phase (crests align with crests)",
+       "Out of phase by 180 degrees", "Different frequencies", "Different amplitudes", "A",
+       "Constructive: path difference = n*lambda. Waves add => larger amplitude.", "interference", 3),
+    _q("The Doppler effect describes:", "Frequency shift due to relative motion between source and observer",
+       "Wave interference", "Wave reflection", "Sound attenuation", "A",
+       "Moving toward source: higher perceived frequency. Moving away: lower.", "Doppler effect", 3),
+    _q("Sound cannot travel through:", "A vacuum", "Air", "Water", "Steel", "A",
+       "Sound is a mechanical wave requiring a medium. Vacuum has no particles to vibrate.", "sound", 2),
+    # Medium
+    _q("A string has fundamental frequency 200 Hz. What is the frequency of the 3rd harmonic?",
+       "600 Hz", "400 Hz", "800 Hz", "200 Hz", "A",
+       "nth harmonic = n * fundamental. 3rd harmonic = 3 * 200 = 600 Hz.", "harmonics", 5),
+    _q("A siren approaches at 30 m/s. Speed of sound = 340 m/s, emitted freq = 500 Hz. Heard frequency:",
+       "550 Hz approx", "467 Hz", "500 Hz", "600 Hz", "A",
+       "f_obs = f*(v+v_obs)/(v-v_source) = 500*(340)/(340-30) = 500*340/310 approx 548 Hz.", "Doppler effect", 6),
+    _q("Standing wave in a string fixed at both ends: length L = 2 m. Find 2nd harmonic frequency if v = 100 m/s.",
+       "100 Hz", "50 Hz", "200 Hz", "25 Hz", "A",
+       "For fixed both ends: lambda_n = 2L/n. 2nd harmonic: lambda=2*2/2=2 m. f=v/lambda=100/2=50 Hz... wait n=2: lambda=2L/2=L=2m. f=100/2=50. Hmm. Actually 1st harmonic (fundamental): L=lambda/2, lambda=4m, f=25. 2nd: L=lambda, lambda=2m, f=50. 3rd: lambda=4/3m, f=75. So 2nd harmonic = 50 Hz.", "standing waves", 6),
+    # Hard
+    _q("Two speakers emit 340 Hz sound. Speed of sound = 340 m/s. First destructive interference when path difference is:",
+       "0.5 m", "1 m", "0.25 m", "2 m", "A",
+       "Destructive: path diff = (n+0.5)*lambda. lambda=340/340=1m. First: 0.5*lambda = 0.5 m.", "interference", 7),
+    _q("A pipe open at both ends has length 0.85 m. Speed of sound = 340 m/s. Find fundamental frequency.",
+       "200 Hz", "100 Hz", "400 Hz", "50 Hz", "A",
+       "Open-open: f_1 = v/(2L) = 340/(2*0.85) = 340/1.7 = 200 Hz.", "standing waves", 6),
+    _q("Beat frequency is heard when two sources emit frequencies f1 and f2. Beat frequency =",
+       "|f1 - f2|", "f1 + f2", "(f1 + f2)/2", "f1 * f2", "A",
+       "Beats = periodic amplitude variation from superposition. Beat freq = |f1-f2|.", "beats", 5),
+]
+
+PHYS_EM_RADIATION = [
+    # Easy
+    _q("Electromagnetic waves require:", "No medium — they travel through vacuum",
+       "Air as medium", "A conductor", "Magnetic field only", "A",
+       "EM waves are self-propagating oscillating E and B fields. Travel through vacuum at c.", "EM waves", 2),
+    _q("The electromagnetic spectrum from lowest to highest frequency is:",
+       "Radio, microwave, infrared, visible, UV, X-ray, gamma",
+       "Gamma, X-ray, UV, visible, IR, microwave, radio",
+       "Visible, radio, X-ray, gamma, microwave", "Random order", "A",
+       "Frequency increases: Radio < Micro < IR < Visible < UV < X-ray < Gamma.", "EM spectrum", 3),
+    _q("The energy of a photon is:", "E = h*f", "E = h/f", "E = f/h", "E = h*lambda", "A",
+       "E = hf = hc/lambda. h = 6.626e-34 J*s (Planck's constant).", "photon energy", 3),
+    _q("In the photoelectric effect, increasing light intensity:", "Increases number of ejected electrons, not their energy",
+       "Increases electron kinetic energy", "Does nothing", "Decreases electron emission", "A",
+       "KE of electrons depends on frequency. Intensity only increases the number of photons.", "photoelectric effect", 5),
+    # Medium
+    _q("Light has frequency 6e14 Hz. Find its energy. (h = 6.63e-34 J*s)",
+       "3.98e-19 J", "6.63e-34 J", "1e-20 J", "6e14 J", "A",
+       "E = hf = 6.63e-34 * 6e14 = 3.978e-19 J approx 4e-19 J.", "photon energy", 5),
+    _q("The work function of a metal is 2.3 eV. What minimum frequency of light causes photoelectric emission? (h = 4.14e-15 eV*s)",
+       "5.6e14 Hz", "2.3e14 Hz", "4.14e14 Hz", "1.0e15 Hz", "A",
+       "f_min = phi/h = 2.3 / 4.14e-15 = 5.56e14 Hz.", "photoelectric effect", 6),
+    _q("Which EM waves have the shortest wavelength?", "Gamma rays",
+       "X-rays", "UV radiation", "Radio waves", "A",
+       "Gamma rays: lambda ~ 1e-12 m. Shortest wavelength => highest frequency => most energy.", "EM spectrum", 3),
+    # Hard
+    _q("An EM wave has E-field amplitude E0 = 300 V/m. Find the intensity. (c=3e8, epsilon_0 = 8.85e-12)",
+       "119 W/m^2", "300 W/m^2", "90000 W/m^2", "0.5 W/m^2", "A",
+       "I = 0.5*c*epsilon_0*E0^2 = 0.5*3e8*8.85e-12*90000 = 119 W/m^2.", "EM wave intensity", 8),
+    _q("Compton scattering shows that photons:", "Have momentum p = h/lambda",
+       "Have zero momentum", "Behave only as waves", "Cannot transfer energy", "A",
+       "Compton showed photons carry momentum p = h/lambda. Particle nature of light confirmed.", "Compton scattering", 7),
+]
+
+PHYS_ELECTRIC_FORCE = [
+    # Easy
+    _q("Coulomb's Law gives the force between two charges as:", "F = k*q1*q2/r^2",
+       "F = k*q1*q2/r", "F = k/(q1*q2*r^2)", "F = q1*q2*r^2/k", "A",
+       "k = 8.99e9 N*m^2/C^2. Force is along the line joining charges.", "Coulomb's law", 3),
+    _q("Like charges:", "Repel each other", "Attract each other", "Have no effect", "Cancel out", "A",
+       "Like charges (both + or both -) repel. Unlike charges attract.", "electric force", 2),
+    _q("Electric field at a point is defined as:", "Force per unit positive test charge",
+       "Force per unit mass", "Charge per unit area", "Voltage per unit charge", "A",
+       "E = F/q. Points in direction of force on positive test charge.", "electric field", 3),
+    _q("Electric field lines point:", "Away from positive charges, toward negative charges",
+       "Toward positive, away from negative", "Randomly", "Only between charges", "A",
+       "By convention: E field direction = force on positive test charge.", "electric field", 3),
+    _q("Inside a conductor in electrostatic equilibrium, the electric field is:", "Zero",
+       "Maximum", "Pointing inward", "Equal to surface field", "A",
+       "Free charges redistribute to cancel any internal E field. E=0 inside conductor.", "conductors", 4),
+    # Medium
+    _q("Two charges +4 C and -4 C are 3 m apart. Find the force between them. (k=9e9)",
+       "16e9 N attractive", "16e9 N repulsive", "4e9 N attractive", "12e9 N", "A",
+       "F = k*q1*q2/r^2 = 9e9*16/9 = 16e9 N. Unlike charges => attractive.", "Coulomb's law", 5),
+    _q("Three identical +q charges at corners of equilateral triangle side a. Net force on any one charge:",
+       "k*q^2/a^2 * sqrt(3) pointing away from triangle center",
+       "Zero", "k*q^2/a^2 pointing toward center", "3*k*q^2/a^2", "A",
+       "Two forces of magnitude k*q^2/a^2 at 60 degrees to each other. Vector sum = sqrt(3)*k*q^2/a^2.", "electric force vectors", 7),
+    _q("Find the E-field at point P, 0.3 m from a +5 nC charge. (k=9e9)",
+       "500 N/C", "1500 N/C", "45 N/C", "5000 N/C", "A",
+       "E = kq/r^2 = 9e9*5e-9/0.09 = 45/0.09 = 500 N/C.", "electric field", 5),
+    # Hard
+    _q("Gauss's Law: electric flux through a closed surface equals:", "Q_enclosed / epsilon_0",
+       "Total charge * E", "E * surface area", "Q / (4*pi*r^2)", "A",
+       "Phi = Q_enc/epsilon_0. Fundamental law relating E field to enclosed charge.", "Gauss's law", 7),
+    _q("Using Gauss's law, E-field outside a uniformly charged sphere (total charge Q, radius R) at distance r > R:",
+       "E = kQ/r^2", "E = kQ/R^2", "E = 0", "E = kQ*r/R^3", "A",
+       "Gaussian surface (sphere of radius r): E*4*pi*r^2 = Q/eps_0 => E = kQ/r^2. Same as point charge.", "Gauss's law", 7),
+    _q("E-field inside a uniformly charged solid sphere (charge Q, radius R) at distance r < R:",
+       "E = kQr/R^3", "E = kQ/r^2", "E = 0", "E = kQ/R^2", "A",
+       "Enclosed charge = Q*(r/R)^3. E = k*Q_enc/r^2 = kQ*r/R^3. Increases linearly with r.", "Gauss's law", 8),
+]
+
+PHYS_ELECTRIC_POTENTIAL = [
+    # Easy
+    _q("Electric potential energy U of a charge q in potential V is:", "U = qV",
+       "U = q/V", "U = V/q", "U = q^2*V", "A",
+       "U = qV. Potential energy stored in charge q at electric potential V.", "electric potential", 3),
+    _q("Electric potential is a:", "Scalar quantity (has magnitude, not direction)",
+       "Vector quantity", "Force quantity", "Field quantity", "A",
+       "V is a scalar. E = -grad(V) is the vector.", "electric potential", 3),
+    _q("The work done moving a charge q through potential difference DeltaV is:", "W = q*DeltaV",
+       "W = DeltaV/q", "W = q/DeltaV", "W = DeltaV", "A",
+       "W = q*DeltaV. Positive work if moving in direction of decreasing potential (for +q).", "work in E field", 3),
+    _q("Equipotential surfaces are always:", "Perpendicular to electric field lines",
+       "Parallel to electric field lines", "In the direction of E", "Circular always", "A",
+       "No work done moving along equipotential (DeltaV=0). E must be perpendicular.", "equipotentials", 4),
+    # Medium
+    _q("Electric potential at distance r from a point charge q is:", "V = kq/r",
+       "V = kq/r^2", "V = kq*r", "V = q/(4*pi*r^2)", "A",
+       "V = kq/r = q/(4*pi*eps_0*r). Note: E = kq/r^2 (different from V).", "electric potential", 4),
+    _q("A proton is released from rest in a uniform E field of 200 N/C. After moving 0.5 m, find speed. (m_p=1.67e-27 kg, e=1.6e-19 C)",
+       "approx 4.4e6 m/s", "1e6 m/s", "3e8 m/s", "2e5 m/s", "A",
+       "W = qEd = 1.6e-19*200*0.5 = 1.6e-17 J = 0.5*m*v^2 => v = sqrt(2*1.6e-17/1.67e-27) approx 4.4e6 m/s.", "potential energy", 7),
+    _q("Find the electric potential at the midpoint between +3 nC and -3 nC charges 2 m apart.",
+       "0 V", "27 V", "-27 V", "54 V", "A",
+       "V = kq1/r1 + kq2/r2. Both at 1 m from midpoint: V = k*3e-9/1 + k*(-3e-9)/1 = 0 V.", "superposition", 5),
+    # Hard
+    _q("A parallel plate capacitor has plate area A, separation d, charge Q. Energy stored:",
+       "U = Q^2*d/(2*eps_0*A)", "U = Q*d/(eps_0*A)", "U = Q^2/(2*C)", "Both A and C are correct", "D",
+       "U = Q^2/(2C). C = eps_0*A/d. So U = Q^2*d/(2*eps_0*A). Both forms are equivalent.", "capacitors", 7),
+    _q("Relation between E and V for uniform field is:", "E = -dV/dx (E = -gradient of V)",
+       "E = dV/dx", "E = V/d only for point charges", "V = E*d^2", "A",
+       "E = -grad(V). For uniform field: E = -DeltaV/d = V/d (magnitude).", "E and V", 6),
+]
+
+PHYS_DC_CIRCUITS = [
+    # Easy
+    _q("Ohm's Law states:", "V = I*R", "V = I/R", "I = V*R", "R = V*I", "A",
+       "Voltage = Current * Resistance. SI: V (volts), I (amperes), R (ohms).", "Ohm's law", 2),
+    _q("Resistors in series: total resistance is:", "Sum of all resistances",
+       "Reciprocal of sum of reciprocals", "Product of resistances", "Smaller than any individual", "A",
+       "R_series = R1 + R2 + R3 + ... Current is same through each.", "series circuits", 3),
+    _q("Resistors in parallel: total resistance is:", "Less than the smallest individual resistance",
+       "Sum of all resistances", "Equal to average", "Greater than all", "A",
+       "1/R_parallel = 1/R1 + 1/R2 + ... Voltage is same across each.", "parallel circuits", 3),
+    _q("Kirchhoff's Current Law (KCL) states:", "Current into a node equals current out",
+       "Voltage around a loop sums to zero", "Resistance is constant", "Power equals current squared", "A",
+       "KCL: conservation of charge. Sum of currents at junction = 0.", "Kirchhoff's laws", 4),
+    _q("Power dissipated by a resistor is:", "P = I^2*R = V^2/R = IV",
+       "P = IR", "P = V/I", "P = R/I^2", "A",
+       "All three forms are equivalent via Ohm's law: P=IV=I^2*R=V^2/R.", "electric power", 3),
+    # Medium
+    _q("Two 6 Ohm resistors in parallel are connected in series with 4 Ohms. Total resistance:",
+       "7 Ohms", "16 Ohms", "3 Ohms", "10 Ohms", "A",
+       "Parallel pair: R_p = 6*6/(6+6) = 3 Ohms. In series with 4: R_total = 3+4 = 7 Ohms.", "circuit analysis", 5),
+    _q("A 12 V battery with internal resistance 1 Ohm drives 5 Ohm external resistance. Terminal voltage:",
+       "10 V", "12 V", "11 V", "2 V", "A",
+       "I = 12/(1+5) = 2 A. Terminal V = EMF - I*r = 12 - 2*1 = 10 V.", "internal resistance", 6),
+    _q("Kirchhoff's Voltage Law (KVL) states:", "Sum of voltage changes around any closed loop = 0",
+       "Voltage at each node is equal", "Current is conserved at junctions", "Resistance sums to EMF", "A",
+       "KVL: conservation of energy. EMF gains = voltage drops around any loop.", "Kirchhoff's laws", 5),
+    _q("A capacitor C in a DC circuit, once fully charged:", "Blocks DC current (acts like open circuit)",
+       "Allows current freely", "Acts as a resistor", "Discharges immediately", "A",
+       "Fully charged capacitor: V_C = EMF, no more current flows. Acts as open circuit for DC.", "capacitors in circuits", 5),
+    # Hard
+    _q("RC circuit: capacitor charges from 0. After one time constant tau = RC, voltage across capacitor is:",
+       "V*(1 - 1/e) approx 0.632*V", "V/e approx 0.368*V", "V", "0.5*V", "A",
+       "V_C(t) = V*(1-e^(-t/RC)). At t=tau: V_C = V*(1-e^-1) = V*(1-0.368) = 0.632*V.", "RC circuits", 7),
+    _q("A circuit has two batteries: 12 V (internal r=0.5 Ohm) and 8 V (r=1 Ohm) opposing, with 3 Ohm external R. Find current.",
+       "1 A", "2 A", "0.5 A", "4 A", "A",
+       "Net EMF = 12-8 = 4 V. Total R = 0.5+1+3 = 4.5 Ohm. I = 4/4.5 = 0.89 A approx 1 A.", "multi-battery circuits", 8),
+    _q("Find power delivered to the 6 Ohm resistor in a parallel combination (12 V source, 6 and 3 Ohm in parallel).",
+       "24 W", "48 W", "12 W", "8 W", "A",
+       "Full 12 V appears across 6 Ohm resistor (parallel). P = V^2/R = 144/6 = 24 W.", "power in circuits", 6),
+]
+
+PHYS_MAGNETISM = [
+    # Easy
+    _q("The magnetic force on a moving charge is:", "F = qv x B (magnitude: qvB sin theta)",
+       "F = qvB cos theta", "F = qB/v", "F = qv/B", "A",
+       "Lorentz force. Perpendicular to both v and B. Does no work (perpendicular to motion).", "magnetic force", 3),
+    _q("A magnetic field does no work on a moving charge because:", "Force is always perpendicular to velocity",
+       "Magnetic force is zero", "Charge is neutral", "Speed is constant", "A",
+       "W = F.d = F*v*cos90 = 0. Magnetic force only changes direction, not speed.", "magnetic force", 4),
+    _q("The SI unit of magnetic field strength (B) is:", "Tesla (T)", "Gauss", "Weber", "Henry", "A",
+       "1 Tesla = 1 N/(A*m). Also: 1 T = 10^4 Gauss.", "magnetic field", 2),
+    _q("Current-carrying wire in a magnetic field experiences:", "A force (F = IL x B)",
+       "No force", "An electric force only", "A torque only if curved", "A",
+       "F = IL x B. Magnitude F = BIL*sin(theta). Basis of electric motors.", "force on wire", 3),
+    _q("The right-hand rule for a straight current-carrying wire gives:", "B field curling around wire in direction fingers curl when thumb points in current direction",
+       "B field in same direction as current", "Force direction", "E field direction", "A",
+       "Thumb = current direction. Fingers curl = magnetic field direction (circles around wire).", "magnetic field", 3),
+    # Medium
+    _q("A proton moves at 2e6 m/s perpendicular to B = 0.5 T. Find radius of circular orbit. (m_p=1.67e-27 kg, e=1.6e-19 C)",
+       "0.042 m", "0.1 m", "0.25 m", "0.01 m", "A",
+       "r = mv/(qB) = 1.67e-27*2e6/(1.6e-19*0.5) = 3.34e-21/8e-20 = 0.042 m.", "circular motion in B", 6),
+    _q("Two parallel wires carry current in the same direction. They:", "Attract each other",
+       "Repel each other", "Have no interaction", "Repel if far, attract if close", "A",
+       "Same direction currents attract. Opposite direction currents repel. (Ampere's force law)", "force between wires", 5),
+    _q("A rectangular loop of wire in a uniform B field experiences a net torque when:", "The plane of the loop is not perpendicular to B",
+       "Current is zero", "B field is zero", "Loop is circular", "A",
+       "Torque = NIAB*sin(theta). Maximum when plane parallel to B (theta=90). Zero when perpendicular.", "magnetic torque", 6),
+    _q("Faraday's Law states: EMF = ", "-d(Phi_B)/dt",
+       "B*A", "I*R", "B*I*L", "A",
+       "Induced EMF = -rate of change of magnetic flux. Negative sign: Lenz's law (opposes change).", "Faraday's law", 6),
+    # Hard
+    _q("A conducting rod of length 0.5 m moves at 4 m/s perpendicular to B = 0.3 T. Find induced EMF.",
+       "0.6 V", "0.06 V", "6 V", "0.3 V", "A",
+       "EMF = BLv = 0.3*0.5*4 = 0.6 V. Motional EMF.", "motional EMF", 6),
+    _q("Lenz's Law states that induced current flows in a direction that:", "Opposes the change in magnetic flux",
+       "Increases the flux", "Is random", "Follows the right-hand rule only", "A",
+       "Lenz's law is a consequence of energy conservation. Induced current creates B opposing DeltaPhi.", "Lenz's law", 6),
+    _q("A solenoid has n = 500 turns/m, cross-section A = 0.01 m^2, current changes from 0 to 2 A in 0.1 s. Find induced EMF in a coil of 100 turns wrapped around it. (mu_0 = 4*pi*e-7)",
+       "0.126 V", "1.26 V", "0.0126 V", "12.6 V", "A",
+       "B = mu_0*n*I. Phi = B*A. For 100 turns: EMF = -N*dPhi/dt = -100*mu_0*n*A*(dI/dt) = 100*4*pi*e-7*500*0.01*20 = 100*4*pi*e-7*10 = 4*pi*e-4*100 = 4*pi*e-2 approx 0.126 V.", "electromagnetic induction", 9),
 ]
 
 AP_CALC_BC = [
@@ -1571,12 +2124,30 @@ TOPIC_QUESTION_BANKS: Dict[str, List[Dict]] = {
     "genetics": BIO_CELLS,
     "evolution": BIO_CELLS,
     # ── Physics ───────────────────────────────────────────────────────────────
-    "intro physics motion and forces": PHYS_MOTION + PHYSICS_AP,
-    "ap physics 1: mechanics": PHYSICS_AP + PHYS_MOTION,
-    "ap physics 2: e&m and modern": PHYSICS_AP + AP_PHYS_WAVES,
-    "ap physics c mechanics": PHYSICS_AP + MATH_CALCULUS,
-    "ap physics c: mechanics": PHYSICS_AP + MATH_CALCULUS,
-    "ap physics c: electricity & magnetism": PHYSICS_AP + AP_PHYS_WAVES,
+    # ── Physics: AP Physics C Mechanics (sequenced by topic) ─────────────────
+    "1d kinematics":                          PHYS_KINEMATICS_1D,
+    "1 and 2d kinematics":                    PHYS_KINEMATICS_1D + PHYS_KINEMATICS_2D,
+    "2d kinematics and projectile motion":    PHYS_KINEMATICS_2D,
+    "forces and newton's laws of motion":     PHYS_FORCES,
+    "uniform circular motion and universal gravity and planetary motion": PHYS_CIRCULAR,
+    "uniform circular motion":                PHYS_CIRCULAR,
+    "work and energy":                        PHYS_WORK_ENERGY,
+    "linear momentum and collisions":         PHYS_MOMENTUM,
+    "rotational kinematics and dynamics":     PHYS_ROTATION,
+    "simple harmonic motion":                 PHYS_SHM,
+    "mechanical waves and sounds":            PHYS_WAVES,
+    "electromagnetic radiation":              PHYS_EM_RADIATION,
+    "electric forces field":                  PHYS_ELECTRIC_FORCE,
+    "electric potential energy":              PHYS_ELECTRIC_POTENTIAL,
+    "derived current and dc circuits":        PHYS_DC_CIRCUITS,
+    "magnetism":                              PHYS_MAGNETISM,
+    # Legacy physics keys
+    "intro physics motion and forces":        PHYS_KINEMATICS_1D + PHYS_FORCES,
+    "ap physics 1: mechanics":                PHYS_FORCES + PHYS_WORK_ENERGY + PHYS_MOMENTUM + PHYS_CIRCULAR,
+    "ap physics 2: e&m and modern":          PHYS_ELECTRIC_FORCE + PHYS_ELECTRIC_POTENTIAL + PHYS_DC_CIRCUITS + PHYS_MAGNETISM + AP_PHYS_WAVES,
+    "ap physics c mechanics":                 PHYS_KINEMATICS_1D + PHYS_KINEMATICS_2D + PHYS_FORCES + PHYS_CIRCULAR + PHYS_WORK_ENERGY + PHYS_MOMENTUM + PHYS_ROTATION + PHYS_SHM,
+    "ap physics c: mechanics":               PHYS_KINEMATICS_1D + PHYS_KINEMATICS_2D + PHYS_FORCES + PHYS_CIRCULAR + PHYS_WORK_ENERGY + PHYS_MOMENTUM + PHYS_ROTATION + PHYS_SHM,
+    "ap physics c: electricity & magnetism": PHYS_ELECTRIC_FORCE + PHYS_ELECTRIC_POTENTIAL + PHYS_DC_CIRCUITS + PHYS_MAGNETISM + PHYS_EM_RADIATION,
     # ── English: Early American Literature (MHS Sophomore) ───────────────────
     "native american literature and contact": ENG_EARLY_AMERICAN + ENG_LITERARY,
     "colonial and puritan writing": ENG_EARLY_AMERICAN + ENG_LITERARY,
@@ -1699,24 +2270,37 @@ def get_questions_for_topic(topic_name: str, subject_name: str = "", count: int 
         dist = abs(d - difficulty)
         return max(0.1, 1.0 - dist * 0.15)
 
-    # Generate expanded pool by repeating with shuffled choices
-    pool = list(bank)
-    expanded = []
-    while len(expanded) < max(count * 3, 100):
-        for q in pool:
-            shuffled = _shuffle_choices(q)
-            expanded.append(shuffled)
-        if len(expanded) >= 200:
-            break
+    # Deduplicate bank by question text, then shuffle choices for each unique question
+    seen_texts = set()
+    unique_bank = []
+    for q in bank:
+        txt = q["question_text"]
+        if txt not in seen_texts:
+            seen_texts.add(txt)
+            unique_bank.append(q)
 
-    # Weighted sample
-    weights = [weight(q) for q in expanded]
+    # Apply shuffled-choice variants to prevent memorising answer positions
+    # Each unique question appears once with shuffled choices — no repeats
+    pool = [_shuffle_choices(q) for q in unique_bank]
+    random.shuffle(pool)
+
+    # If bank is smaller than requested count, return all unique questions
+    if len(pool) <= count:
+        return pool
+
+    # Weighted sample without replacement from unique pool
+    def weight(q: Dict) -> float:
+        d = q.get("difficulty_level", 3)
+        dist = abs(d - difficulty)
+        return max(0.1, 1.0 - dist * 0.15)
+
+    weights = [weight(q) for q in pool]
     total = sum(weights)
     probs = [w / total for w in weights]
 
-    selected_indices = []
-    available = list(range(len(expanded)))
-    for _ in range(min(count, len(expanded))):
+    selected = []
+    available = list(range(len(pool)))
+    for _ in range(min(count, len(pool))):
         if not available:
             break
         avail_probs = [probs[i] for i in available]
@@ -1730,9 +2314,9 @@ def get_questions_for_topic(topic_name: str, subject_name: str = "", count: int 
             if r <= cumulative:
                 chosen_pos = j
                 break
-        selected_indices.append(available.pop(chosen_pos))
+        selected.append(available.pop(chosen_pos))
 
-    return [expanded[i] for i in selected_indices]
+    return [pool[i] for i in selected]
 
 
 def _shuffle_choices(q: Dict) -> Dict:

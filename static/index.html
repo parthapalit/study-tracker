@@ -982,6 +982,15 @@ const RESOURCES = [
   {icon:'📋', name:'CollegeBoard — AP Calc Past FRQs', desc:'Phase 7: Free official free-response questions with scoring guides back to 1998', url:'https://apcentral.collegeboard.org/courses/ap-calculus-ab/exam/past-exam-questions', cat:'Calc', seq:10},
   {icon:'🌐', name:'Calc Medic — Free Lesson Plans', desc:'Phase 1-7: Free daily lessons and practice sets organized by AP unit', url:'https://www.calcmedic.com', cat:'Calc', seq:11},
   {icon:'🌐', name:'CollegeBoard AP Classroom', desc:'Phase 7: Official progress checks, AP Daily videos, scoring guidelines', url:'https://apclassroom.collegeboard.org', cat:'AP', seq:12},
+  // ── Physics ──
+  {icon:'⚡', name:'Flipping Physics — AP Physics C', desc:'Phase 0-7: Calculus-based AP Physics C Mechanics — best aligned to exam', url:'https://www.flippingphysics.com/ap-physics-c-mechanics.html', cat:'Physics', seq:1},
+  {icon:'🎓', name:'Professor Leonard — Calculus-Based Physics', desc:'Phase 0-5: University-level rigor, full derivations for Mechanics topics', url:'https://www.youtube.com/c/ProfessorLeonard', cat:'Physics', seq:2},
+  {icon:'⚗️', name:'Khan Academy — AP Physics C Mechanics', desc:'Phase 0-5: Kinematics through rotation — foundational concepts with practice', url:'https://www.khanacademy.org/science/ap-physics-1', cat:'Physics', seq:3},
+  {icon:'🔬', name:'MIT OCW 8.01 — Classical Mechanics', desc:'Phase 1-5: Full university course with lecture notes, problem sets, solutions', url:'https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/', cat:'Physics', seq:4},
+  {icon:'📐', name:'The Organic Chemistry Tutor — Physics', desc:'All phases: Worked examples for every mechanics topic, clear step-by-step', url:'https://www.youtube.com/@TheOrganicChemistryTutor', cat:'Physics', seq:5},
+  {icon:'🌐', name:'PhET Simulations — Physics', desc:'All phases: Interactive simulations for forces, waves, E&M, circuits — free from U. Colorado', url:'https://phet.colorado.edu/en/simulations/filter?subjects=physics', cat:'Physics', seq:6},
+  {icon:'📋', name:'CollegeBoard — AP Physics C Past FRQs', desc:'Phase 7: Free official free-response questions with scoring guides back to 1999', url:'https://apcentral.collegeboard.org/courses/ap-physics-c-mechanics/exam/past-exam-questions', cat:'Physics', seq:7},
+  {icon:'📖', name:'OpenStax University Physics Vol. 1', desc:'Phase 0-6: Free calculus-based textbook — Mechanics, Waves, Thermodynamics', url:'https://openstax.org/details/books/university-physics-volume-1', cat:'Physics', seq:8},
   // ── Other subjects ──
   {icon:'🔢', name:'Khan Academy Algebra 2', desc:'Free video lessons and practice — polynomials, quadratics, complex numbers', url:'https://www.khanacademy.org/math/algebra2', cat:'Math'},
   {icon:'⚗️', name:'Khan Academy Chemistry', desc:'Atoms, periodic table, chemical reactions, stoichiometry, thermodynamics', url:'https://www.khanacademy.org/science/chemistry', cat:'Science'},
@@ -1005,7 +1014,7 @@ function renderResources() {
     activeCat = cat;
     let list = RESOURCES.filter(r => cat === 'All' || r.cat === cat);
     // Sort Calc resources by sequence number
-    if (cat === 'Calc') list = list.slice().sort((a,b) => (a.seq||99) - (b.seq||99));
+    if (cat === 'Calc' || cat === 'Physics') list = list.slice().sort((a,b) => (a.seq||99) - (b.seq||99));
     document.getElementById('resources-list').innerHTML = list.map((r,i) => `
       <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="resource-item" style="text-decoration:none;color:inherit">
         <div class="resource-icon" style="background:var(--surface2)">${r.icon}</div>
@@ -1019,9 +1028,9 @@ function renderResources() {
 
   document.getElementById('page-resources').innerHTML = `
     <div class="section-title" style="margin-bottom:4px">📖 Study Resources</div>
-    <div style="font-size:0.82rem;color:var(--muted);margin-bottom:16px">Calculus resources are sequenced — start from the top and work down.</div>
+    <div style="font-size:0.82rem;color:var(--muted);margin-bottom:16px">Calculus and Physics resources are sequenced — start from the top and work down.</div>
     <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px" id="res-cats">
-      ${cats.map(c => `<button class="btn btn-ghost btn-sm ${c==='Calc'?'btn-primary':''}" onclick="filterRes('${c}',this)">${c==='Calc'?'📐 Calculus':c}</button>`).join('')}
+      ${cats.map(c => `<button class="btn btn-ghost btn-sm ${c==='Calc'?'btn-primary':''}" onclick="filterRes('${c}',this)">${c==='Calc'?'📐 Calculus':c==='Physics'?'⚛️ Physics':c}</button>`).join('')}
     </div>
     <div class="grid-2" id="resources-list"></div>
   `;
